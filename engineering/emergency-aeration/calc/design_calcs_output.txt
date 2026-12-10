@@ -1,0 +1,128 @@
+
+==============================================================================
+1. EMERGENCY LOAD SCHEDULE (battery side)
+==============================================================================
+Case A (35 W listing): aerator 35 W / eta_DCDC 0.87 = 40.2 W + critical aux 9.6 W = 49.8 W critical  (+5 W non-critical until shed)
+Case B (55 W listing): aerator 55 W / eta_DCDC 0.87 = 63.2 W + critical aux 9.6 W = 72.8 W critical  (+5 W non-critical until shed)
+   PLC-001  Smart relay / PLC 12 V incl. expansion                    2.0 W [ASSUMED]
+   DO-001   Optical DO sensor + transmitter/controller                3.0 W [TBD]
+   ALM-001  4G LTE GSM/SMS alarm unit (average)                       2.5 W [ASSUMED]
+   K3       Interposing relay 'emergency air proven' (energised)      0.5 W [ASSUMED]
+   H2/H4    LED indicators: EMERG RUNNING + AC FAIL                   1.0 W [ASSUMED]
+   ALM-002  Beacon/sounder (10 min then silenced; averaged)           0.5 W [ASSUMED]
+   BP/BM    BatteryProtect x2 + BMV-712 self-consumption              0.1 W [ASSUMED]
+   RTR-001  4G router (optional, shed at SOC 40 %)                    5.0 W [ASSUMED]
+
+==============================================================================
+2. USABLE BATTERY ENERGY
+==============================================================================
+Derating = SOH 0.8 x DoD 0.8 x eta 0.95 = 0.608
+12V 100Ah (1x)             nominal  1280 Wh -> usable   778.2 Wh
+12V 200Ah (2x100Ah //)     nominal  2560 Wh -> usable  1556.5 Wh
+12V 300Ah (3x100Ah //)     nominal  3840 Wh -> usable  2334.7 Wh
+24V 100Ah (25.6V)          nominal  2560 Wh -> usable  1556.5 Wh
+
+==============================================================================
+3. BACKUP DURATION (h) = usable Wh / battery-side load W
+==============================================================================
+Load W    12V 100Ah (1x)  12V 200Ah (2x1  12V 300Ah (3x1  24V 100Ah (25.
+    35            22.2*           44.5            66.7            44.5  
+    40            19.5*           38.9            58.4            38.9  
+    50            15.6*           31.1            46.7            31.1  
+    60            13.0*           25.9            38.9            25.9  
+    80             9.7!           19.5*           29.2            19.5* 
+    50            15.6*           31.1            46.7            31.1  
+    73            10.7!           21.3*           32.0            21.3* 
+  ! = fails 12 h minimum   * = meets 12 h, misses 24 h target   blank = meets 24 h
+
+==============================================================================
+4. MINIMUM BATTERY CAPACITY (with 1.25 design margin)
+==============================================================================
+50 W x 12 h x 1.25 / 0.608 =   1234 Wh nominal =    96 Ah @12.8 V =    48 Ah @25.6 V
+50 W x 24 h x 1.25 / 0.608 =   2467 Wh nominal =   193 Ah @12.8 V =    96 Ah @25.6 V
+75 W x 12 h x 1.25 / 0.608 =   1850 Wh nominal =   145 Ah @12.8 V =    72 Ah @25.6 V
+75 W x 24 h x 1.25 / 0.608 =   3701 Wh nominal =   289 Ah @12.8 V =   145 Ah @25.6 V
+
+==============================================================================
+5. RECHARGE DURATION (after a full design discharge at EOL)
+==============================================================================
+100Ah bank: removed 64 Ah, charger 20 A (net 19 A) -> ~4.1 h to full
+100Ah bank: removed 64 Ah, charger 30 A (net 29 A) -> ~3.0 h to full
+200Ah bank: removed 128 Ah, charger 20 A (net 19 A) -> ~7.2 h to full
+200Ah bank: removed 128 Ah, charger 30 A (net 29 A) -> ~5.1 h to full
+
+==============================================================================
+5b. REPEATED BLACKOUT - runtime of 2nd outage after partial recharge (2x100Ah, 75 W)
+==============================================================================
+Recharge window 2 h -> recovered ~  713 Wh -> 2nd outage runtime ~ 9.5 h
+Recharge window 4 h -> recovered ~ 1426 Wh -> 2nd outage runtime ~19.0 h
+Recharge window 6 h -> recovered ~ 1556 Wh -> 2nd outage runtime ~20.8 h
+
+==============================================================================
+6/7. CABLE SIZING & VOLTAGE DROP (copper, rho70 = 0.0225 ohm.mm2/m)
+==============================================================================
+BAT-001A/B -> F01 -> Q-DC1 -> +BUS                 I= 80.0 A L= 1.5 m 35.0 mm2 -> dV=0.154 V = 1.21 % OK
+CH-001 output -> F11 -> +BUS                       I= 30.0 A L= 1.5 m 10.0 mm2 -> dV=0.202 V = 1.49 % OK
+MPPT-001 output -> F12 -> +BUS (future, 20 A limit; 50 A check) I= 50.0 A L= 1.0 m 16.0 mm2 -> dV=0.141 V = 1.03 % OK
++BUS -> F13 -> BP-001 -> DCDC-001                  I= 30.0 A L= 1.0 m 10.0 mm2 -> dV=0.135 V = 1.12 % OK
+DCDC-001 -> F22 -> P-002A (55 W @12.5 V)           I=  4.4 A L=10.0 m  6.0 mm2 -> dV=0.330 V = 2.64 % OK
+DCDC-001 -> F22 -> P-002A (alt. 4 mm2)             I=  4.4 A L=10.0 m  4.0 mm2 -> dV=0.495 V = 3.96 % EXCEEDS 3.0 %
+PV-001 -> Q-PV1 -> MPPT-001 (future, Imp)          I= 13.5 A L=10.0 m  6.0 mm2 -> dV=1.012 V = 2.41 % OK
++BUS -> F14 control sub-distribution               I=  6.0 A L= 1.0 m  2.5 mm2 -> dV=0.108 V = 0.90 % OK
+
+==============================================================================
+8. PROTECTION COORDINATION (Ib <= In <= Iz ; fuse breaking capacity >= Ipsc)
+==============================================================================
+Prospective short-circuit per battery ~13.4 V / 0.008 ohm = 1,675 A (each); paralleled bus fault ~3,350 A  [ASSUMED - obtain from manufacturer]
+=> terminal fuses must be battery-terminal type (e.g. MRBF/Class T) with Icu well above this.
+F01A/B  battery terminal       Ib= 80.0 A  In= 100 A  Iz(35 mm2)~125 A -> OK
+F11     charger 12/30          Ib= 30.0 A  In=  40 A  Iz(10 mm2)~ 57 A -> OK
+F12     MPPT 100/50            Ib= 50.0 A  In=  60 A  Iz(16 mm2)~ 76 A -> OK
+F13     BP-001/DCDC-001        Ib= 30.0 A  In=  40 A  Iz(10 mm2)~ 57 A -> OK
+F22     P-002A aerator         Ib=  4.4 A  In=  10 A  Iz(6 mm2)~ 41 A -> OK
+F14     control bus            Ib=  6.0 A  In=  10 A  Iz(2.5 mm2)~ 24 A -> OK
+F15     BP-002 non-critical    Ib=  5.0 A  In=  10 A  Iz(2.5 mm2)~ 24 A -> OK
+
+==============================================================================
+9. DC SWITCHING DEVICE RATINGS
+==============================================================================
+P-002A run current (55 W @ 12.5 V regulated): 4.4 A
+Motor start (assumed 5-8 x run, <0.5 s): 22-35 A at DCDC output
+BP-001 (65 A cont / 250 A 30 s [VERIFIED]) switches the DCDC input electronically - no arcing contact.
+DCDC-001 Orion-Tr 12/12-18 output 18 A [VERIFIED] -> start current is current-limited; CONFIRM pump starts at limit.
+K2 switches only BP-001 remote input (signal level) -> 2 A general purpose relay adequate.
+
+==============================================================================
+10. COMBINED CHARGE CURRENT
+==============================================================================
+MPPT-001 theoretical max output 580 W / 14.2 V = 41 A (limited by unit to 50 A)
+CH-001 12/30 + MPPT-001 unrestricted = 71 A
+Recommended configured limit: CH-001 30 A + MPPT-001 20 A = 50 A total (= 0.25 C of 200 Ah bank, = 0.5 C of ONE 100 Ah battery if the other BMS has opened). Confirm against Sunpal BMS rating.
+
+==============================================================================
+11. PV COMPATIBILITY (JKM580N-72HL4 family, values TO BE VERIFIED on exact datasheet)
+==============================================================================
+1S: Voc,max @ 15 C = 53.3 V vs MPPT 100 V limit [VERIFIED] -> OK
+2S: Voc,max @ 15 C = 106.6 V vs MPPT 100 V limit [VERIFIED] -> NOT PERMITTED
+1P: Isc x 1.25 = 17.8 A vs MPPT max PV Isc 60 A [VERIFIED] -> OK
+2P: Isc x 1.25 = 35.5 A vs MPPT max PV Isc 60 A [VERIFIED] -> OK
+Vmp @ 70 C cell ~ 37.3 V > Vbat + 5 V start threshold -> OK
+Nominal PV power at 12 V: 700 W [VERIFIED] -> 1 x 580 W OK; 2 x 580 W only on 24 V bus (1400 W)
+
+==============================================================================
+12. THERMAL (enclosure temperature rise, simplified IEC TR 60890 approach)
+==============================================================================
+   CH-001 12/30 @ full output (eta~0.93)       32.1 W
+   DCDC-001 @ 55 W out (eta 0.87)               8.2 W
+   MPPT-001 @ 20 A (eta~0.97)                   8.7 W
+   BP-001/002, fuses, busbars, shunt            4.0 W
+Total 53 W -> sealed enclosure dT ~ 9 K; with 35 C shade ambient -> ~44 C internal + solar gain if unshaded. => ventilated (louvred, IP54) battery/charger cabinet in shade.
+
+==============================================================================
+13. OXYGEN BALANCE - biomass one P-002A can sustain (INDICATIVE ONLY)
+==============================================================================
+Air delivered ~3.06 m3/h -> 855 g O2/h in air stream; field transfer factor 0.45
+SOTE 1.5 %: OTR   5.8 g/h -> biomass @120/200/300 mg O2/kg/h =   48 /   29 /   19 kg
+SOTE 2.5 %: OTR   9.7 g/h -> biomass @120/200/300 mg O2/kg/h =   81 /   48 /   32 kg
+SOTE 4.0 %: OTR  15.5 g/h -> biomass @120/200/300 mg O2/kg/h =  129 /   78 /   52 kg
+=> One unit plausibly supports only ~20-130 kg of tilapia. Final sizing REQUIRES tank volume, depth, biomass, temperature, diffuser type and pump curve.

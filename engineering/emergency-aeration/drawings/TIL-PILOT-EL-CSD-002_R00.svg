@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="Arial, Helvetica, sans-serif">
+<title>TIL-PILOT-EL-CSD-002 Rev 00 - Control Schematic</title>
+<rect x="0" y="0" width="420" height="297" fill="#ffffff"/>
+<rect x="23.00" y="13.00" width="150.00" height="196.00" rx="0" fill="none" stroke="#555555" stroke-width="0.25"/>
+<rect x="23.00" y="13.00" width="150.00" height="4.40" rx="0" fill="#f2f2f2" stroke="#555555" stroke-width="0.25"/>
+<text x="24.50" y="16.10" font-size="2.0" text-anchor="start" font-weight="bold" fill="#000">A. 12 V DC HARDWIRED FAIL-SAFE CIRCUIT (TB-DC1)</text>
+<line x1="32.00" y1="20.00" x2="32.00" y2="168.00" stroke="#b00000" stroke-width="0.6" stroke-linecap="butt"/>
+<line x1="166.00" y1="20.00" x2="166.00" y2="168.00" stroke="#000" stroke-width="0.6" stroke-linecap="butt"/>
+<text x="32.00" y="19.00" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#b00000">L+ 12.8 V (F34 / F35)</text>
+<text x="166.00" y="19.00" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">0 V (-BUS)</text>
+<text x="28.50" y="28.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">1</text>
+<circle cx="32.00" cy="28.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="28.00" x2="34.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="26.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="28.00" x2="40.00" y2="28.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="25.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F34 2A</text>
+<line x1="40.00" y1="28.00" x2="43.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="28.00" x2="45.50" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="28.00" x2="51.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="29.60" x2="45.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="29.60" x2="48.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="25.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">HS-001</text>
+<text x="47.00" y="31.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">AUTO</text>
+<line x1="51.00" y1="28.00" x2="54.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="28.00" x2="56.50" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="59.50" y1="28.00" x2="62.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="56.50" y1="29.60" x2="56.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="59.50" y1="29.60" x2="59.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="58.00" y="25.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">K1A</text>
+<text x="58.00" y="31.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">13-14</text>
+<line x1="62.00" y1="28.00" x2="65.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="65.00" y1="28.00" x2="67.50" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="70.50" y1="28.00" x2="73.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="67.50" y1="29.60" x2="67.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="70.50" y1="29.60" x2="70.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="69.00" y="25.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">FS-001L</text>
+<text x="69.00" y="31.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">air OK</text>
+<line x1="73.00" y1="28.00" x2="76.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="76.00" y1="28.00" x2="78.50" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="81.50" y1="28.00" x2="84.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="78.50" y1="29.60" x2="78.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="81.50" y1="29.60" x2="81.50" y2="26.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="80.00" y="25.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">PLC Q1</text>
+<text x="80.00" y="31.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">verified</text>
+<line x1="84.00" y1="28.00" x2="87.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="87.00" y1="28.00" x2="153.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="28.00" x2="155.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="155.00" y="26.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="162.00" y1="28.00" x2="164.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.50" y="28.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">K2</text>
+<text x="158.50" y="31.80" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">permissive</text>
+<line x1="164.00" y1="28.00" x2="166.00" y2="28.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="28.00" r="0.55" fill="#000" stroke="none"/>
+<text x="34.00" y="35.60" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">K2 energised = STANDBY. ANY open element (incl. loss of supply / PLC / F34) de-energises K2 = EMERGENCY RUN.</text>
+<text x="34.00" y="37.40" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">FS-001L hardwired in series so air loss stops K2 even if PLC output welds closed.</text>
+<text x="28.50" y="47.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">2</text>
+<rect x="36.00" y="43.50" width="12.00" height="7.00" rx="0" fill="none" stroke="#b00000" stroke-width="0.35"/>
+<text x="42.00" y="47.60" font-size="1.3" text-anchor="middle" font-weight="bold" fill="#b00000">BP-001 H</text>
+<line x1="48.00" y1="47.00" x2="62.00" y2="47.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="62.00" y1="47.00" x2="64.50" y2="47.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="67.50" y1="47.00" x2="70.00" y2="47.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="64.50" y1="48.60" x2="64.50" y2="45.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="67.50" y1="48.60" x2="67.50" y2="45.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="66.00" y="44.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">K2</text>
+<text x="66.00" y="50.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">21-22 NC</text>
+<line x1="63.60" y1="49.20" x2="68.40" y2="44.80" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="70.00" y1="47.00" x2="150.00" y2="47.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="150.00" y="43.50" width="12.00" height="7.00" rx="0" fill="none" stroke="#b00000" stroke-width="0.35"/>
+<text x="156.00" y="47.60" font-size="1.3" text-anchor="middle" font-weight="bold" fill="#b00000">BP-001 L</text>
+<circle cx="54.00" cy="47.00" r="0.5" fill="#000" stroke="none"/>
+<circle cx="92.00" cy="47.00" r="0.5" fill="#000" stroke="none"/>
+<polyline points="54.00,47.00 54.00,54.00 69.00,54.00" fill="none" stroke="#000" stroke-width="0.32" stroke-linejoin="miter"/>
+<line x1="69.00" y1="54.00" x2="71.50" y2="54.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="74.50" y1="54.00" x2="77.00" y2="54.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="71.50" y1="55.60" x2="71.50" y2="52.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="74.50" y1="55.60" x2="74.50" y2="52.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="73.00" y="51.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">HS-001</text>
+<text x="73.00" y="57.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">HAND / TEST</text>
+<polyline points="77.00,54.00 92.00,54.00 92.00,47.00" fill="none" stroke="#000" stroke-width="0.32" stroke-linejoin="miter"/>
+<text x="98.00" y="53.20" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">H-L bridged = BP-001 ON = DCDC-001 + P-002A RUN</text>
+<text x="98.00" y="55.00" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">(Victron remote input; LVD still active - BMS never bypassed)</text>
+<text x="28.50" y="64.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">3</text>
+<circle cx="32.00" cy="64.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="64.00" x2="34.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="62.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="64.00" x2="40.00" y2="64.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="61.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F34 2A</text>
+<line x1="40.00" y1="64.00" x2="43.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="64.00" x2="45.50" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="64.00" x2="51.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="65.60" x2="45.50" y2="62.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="65.60" x2="48.50" y2="62.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="61.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">FS-002</text>
+<text x="47.00" y="67.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">PSL P&gt;set</text>
+<line x1="51.00" y1="64.00" x2="54.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="64.00" x2="153.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="64.00" x2="155.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="155.00" y="62.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="162.00" y1="64.00" x2="164.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.50" y="64.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">K3</text>
+<text x="158.50" y="67.80" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">air proven</text>
+<line x1="164.00" y1="64.00" x2="166.00" y2="64.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="64.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="74.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">4</text>
+<circle cx="32.00" cy="74.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="74.00" x2="34.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="72.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="74.00" x2="40.00" y2="74.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="71.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F37 1A</text>
+<line x1="40.00" y1="74.00" x2="43.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="74.00" x2="45.50" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="74.00" x2="51.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="75.60" x2="45.50" y2="72.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="75.60" x2="48.50" y2="72.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="71.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">BM-001</text>
+<text x="47.00" y="77.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">relay</text>
+<line x1="51.00" y1="74.00" x2="54.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="74.00" x2="153.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="74.00" x2="155.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="155.00" y="72.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="162.00" y1="74.00" x2="164.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.50" y="74.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">K4</text>
+<text x="158.50" y="77.80" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">low SOC</text>
+<line x1="164.00" y1="74.00" x2="166.00" y2="74.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="74.00" r="0.55" fill="#000" stroke="none"/>
+<text x="34.00" y="79.40" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">BM-001 relay set to CLOSE at SOC &lt;= 40 % (configurable). K4 multiplies the single BMV relay contact.</text>
+<text x="28.50" y="88.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">5</text>
+<circle cx="32.00" cy="88.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="88.00" x2="34.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="86.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="88.00" x2="40.00" y2="88.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="85.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F35 1A</text>
+<line x1="40.00" y1="88.00" x2="43.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="88.00" x2="45.50" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="88.00" x2="51.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="89.60" x2="45.50" y2="86.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="89.60" x2="48.50" y2="86.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="85.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">K2</text>
+<text x="47.00" y="91.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">13-14</text>
+<line x1="51.00" y1="88.00" x2="54.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="88.00" x2="153.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="88.00" x2="156.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="158.00" cy="88.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="156.60" y1="86.60" x2="159.40" y2="89.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="156.60" y1="89.40" x2="159.40" y2="86.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="160.00" y1="88.00" x2="164.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.00" y="85.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">H1</text>
+<text x="158.00" y="92.20" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">PRIMARY OK - G</text>
+<line x1="164.00" y1="88.00" x2="166.00" y2="88.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="88.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="98.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">6</text>
+<circle cx="32.00" cy="98.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="98.00" x2="34.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="96.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="98.00" x2="40.00" y2="98.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="95.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F35 1A</text>
+<line x1="40.00" y1="98.00" x2="43.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="98.00" x2="45.50" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="98.00" x2="51.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="99.60" x2="45.50" y2="96.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="99.60" x2="48.50" y2="96.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="95.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">K3</text>
+<text x="47.00" y="101.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">13-14</text>
+<line x1="51.00" y1="98.00" x2="54.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="98.00" x2="153.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="98.00" x2="156.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="158.00" cy="98.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="156.60" y1="96.60" x2="159.40" y2="99.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="156.60" y1="99.40" x2="159.40" y2="96.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="160.00" y1="98.00" x2="164.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.00" y="95.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">H2</text>
+<text x="158.00" y="102.20" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">EMERG RUN - R</text>
+<line x1="164.00" y1="98.00" x2="166.00" y2="98.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="98.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="108.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">7</text>
+<circle cx="32.00" cy="108.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="108.00" x2="34.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="106.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="108.00" x2="40.00" y2="108.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="105.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F35 1A</text>
+<line x1="40.00" y1="108.00" x2="43.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="108.00" x2="45.50" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="108.00" x2="51.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="109.60" x2="45.50" y2="106.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="109.60" x2="48.50" y2="106.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="105.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">K4</text>
+<text x="47.00" y="111.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">13-14</text>
+<line x1="51.00" y1="108.00" x2="54.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="108.00" x2="153.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="108.00" x2="156.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="158.00" cy="108.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="156.60" y1="106.60" x2="159.40" y2="109.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="156.60" y1="109.40" x2="159.40" y2="106.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="160.00" y1="108.00" x2="164.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.00" y="105.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">H3</text>
+<text x="158.00" y="112.20" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">LOW SOC - A</text>
+<line x1="164.00" y1="108.00" x2="166.00" y2="108.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="108.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="118.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">8</text>
+<circle cx="32.00" cy="118.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="118.00" x2="34.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="116.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="118.00" x2="40.00" y2="118.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="115.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F35 1A</text>
+<line x1="40.00" y1="118.00" x2="43.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="118.00" x2="45.50" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="118.00" x2="51.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="119.60" x2="45.50" y2="116.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="119.60" x2="48.50" y2="116.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="115.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">K1B</text>
+<text x="47.00" y="121.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">31-32</text>
+<line x1="44.60" y1="120.20" x2="49.40" y2="115.80" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="51.00" y1="118.00" x2="54.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="118.00" x2="153.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="118.00" x2="156.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="158.00" cy="118.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="156.60" y1="116.60" x2="159.40" y2="119.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="156.60" y1="119.40" x2="159.40" y2="116.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="160.00" y1="118.00" x2="164.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.00" y="115.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">H4</text>
+<text x="158.00" y="122.20" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">AC FAIL - A</text>
+<line x1="164.00" y1="118.00" x2="166.00" y2="118.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="118.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="128.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">9</text>
+<circle cx="32.00" cy="128.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="128.00" x2="34.00" y2="128.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="126.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="128.00" x2="40.00" y2="128.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="125.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F35 1A</text>
+<line x1="40.00" y1="128.00" x2="43.00" y2="128.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="128.00" x2="153.00" y2="128.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="128.00" x2="156.00" y2="128.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="158.00" cy="128.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="156.60" y1="126.60" x2="159.40" y2="129.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="156.60" y1="129.40" x2="159.40" y2="126.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="160.00" y1="128.00" x2="164.00" y2="128.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.00" y="125.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">H5</text>
+<text x="158.00" y="132.20" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">DC CTRL OK - W</text>
+<line x1="164.00" y1="128.00" x2="166.00" y2="128.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="128.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="138.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">10</text>
+<circle cx="32.00" cy="138.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="138.00" x2="34.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="136.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="138.00" x2="40.00" y2="138.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="135.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F36 2A</text>
+<line x1="40.00" y1="138.00" x2="43.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="138.00" x2="45.50" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="138.00" x2="51.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="45.50" y1="139.60" x2="45.50" y2="136.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="48.50" y1="139.60" x2="48.50" y2="136.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="47.00" y="135.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">PLC Q3</text>
+<line x1="51.00" y1="138.00" x2="54.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="54.00" y1="138.00" x2="153.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="138.00" x2="156.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="158.00" cy="138.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="156.60" y1="136.60" x2="159.40" y2="139.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="156.60" y1="139.40" x2="159.40" y2="136.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="160.00" y1="138.00" x2="164.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.00" y="135.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">ALM-002</text>
+<text x="158.00" y="142.20" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">beacon+sounder</text>
+<line x1="164.00" y1="138.00" x2="166.00" y2="138.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="138.00" r="0.55" fill="#000" stroke="none"/>
+<text x="28.50" y="150.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">11</text>
+<rect x="36.00" y="146.50" width="12.00" height="7.00" rx="0" fill="none" stroke="#b00000" stroke-width="0.35"/>
+<text x="42.00" y="150.60" font-size="1.3" text-anchor="middle" font-weight="bold" fill="#b00000">BP-002 H</text>
+<line x1="48.00" y1="150.00" x2="62.00" y2="150.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="62.00" y1="150.00" x2="64.50" y2="150.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="67.50" y1="150.00" x2="70.00" y2="150.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="64.50" y1="151.60" x2="64.50" y2="148.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="67.50" y1="151.60" x2="67.50" y2="148.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="66.00" y="147.50" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000">PLC Q4</text>
+<text x="66.00" y="153.60" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">enable</text>
+<line x1="70.00" y1="150.00" x2="150.00" y2="150.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="150.00" y="146.50" width="12.00" height="7.00" rx="0" fill="none" stroke="#b00000" stroke-width="0.35"/>
+<text x="156.00" y="150.60" font-size="1.3" text-anchor="middle" font-weight="bold" fill="#b00000">BP-002 L</text>
+<text x="34.00" y="157.00" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">Q4 opens at low SOC (I7) -&gt; non-critical loads shed. PLC failure also sheds them (fail-safe for battery).</text>
+<text x="28.50" y="164.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">12</text>
+<circle cx="32.00" cy="164.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="32.00" y1="164.00" x2="34.00" y2="164.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="162.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="164.00" x2="40.00" y2="164.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="161.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F31 2A</text>
+<line x1="40.00" y1="164.00" x2="43.00" y2="164.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="43.00" y1="164.00" x2="153.00" y2="164.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="164.00" x2="155.00" y2="164.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="155.00" y="162.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="162.00" y1="164.00" x2="164.00" y2="164.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.50" y="164.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">PLC-001</text>
+<text x="158.50" y="167.80" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">L+/M supply</text>
+<line x1="164.00" y1="164.00" x2="166.00" y2="164.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="166.00" cy="164.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="23.00" y1="172.00" x2="173.00" y2="172.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="25.00" y="176.00" font-size="1.8" text-anchor="start" font-weight="bold" fill="#000">230 V AC MONITORING RELAYS (DB-001)</text>
+<text x="28.50" y="184.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">13</text>
+<text x="31.00" y="181.40" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">L</text>
+<text x="166.60" y="181.40" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">N</text>
+<line x1="32.00" y1="184.00" x2="34.00" y2="184.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="182.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="184.00" x2="40.00" y2="184.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="181.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F-K1A 2A</text>
+<line x1="40.00" y1="184.00" x2="153.00" y2="184.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="184.00" x2="155.00" y2="184.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="155.00" y="182.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="162.00" y1="184.00" x2="164.00" y2="184.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.50" y="184.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">K1A</text>
+<text x="158.50" y="187.80" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">2PDT, 230 VAC coil</text>
+<line x1="164.00" y1="184.00" x2="166.00" y2="184.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="44.00" y="182.80" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">Q1 load side (P-001 cct)</text>
+<text x="28.50" y="195.50" font-size="1.5" text-anchor="end" font-weight="normal" fill="#555555">14</text>
+<text x="31.00" y="192.40" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">L</text>
+<text x="166.60" y="192.40" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">N</text>
+<line x1="32.00" y1="195.00" x2="34.00" y2="195.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="34.00" y="193.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="34.00" y1="195.00" x2="40.00" y2="195.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="37.00" y="192.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">F-K1B 2A</text>
+<line x1="40.00" y1="195.00" x2="153.00" y2="195.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="153.00" y1="195.00" x2="155.00" y2="195.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="155.00" y="193.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="162.00" y1="195.00" x2="164.00" y2="195.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="158.50" y="195.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">K1B</text>
+<text x="158.50" y="198.80" font-size="1.25" text-anchor="middle" font-weight="normal" fill="#555555">4PDT, 230 VAC coil</text>
+<line x1="164.00" y1="195.00" x2="166.00" y2="195.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="44.00" y="193.80" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">Q3 (TNB supply)</text>
+<line x1="32.00" y1="182.00" x2="32.00" y2="197.00" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/>
+<line x1="166.00" y1="182.00" x2="166.00" y2="197.00" stroke="#000" stroke-width="0.5" stroke-linecap="butt"/>
+<text x="34.00" y="203.50" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">K1A/K1B contact allocation: K1A 13-14 rung 1, 23-24 PLC I2.  K1B 11-14 PLC I1, 21-22 GSM DI1 (NC), 31-32 H4 (NC), 41-44 spare.</text>
+<text x="34.00" y="205.60" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">K3 13-14 H2, 23-24 PLC I5, 33-34 GSM DI2.  K4 13-14 H3, 23-24 PLC I7 (NC), 33-34 GSM DI4.  K2 13-14 H1, 21-22 BP-001 remote.</text>
+<rect x="23.00" y="212.00" width="150.00" height="73.00" rx="0" fill="none" stroke="#555555" stroke-width="0.25"/>
+<rect x="23.00" y="212.00" width="150.00" height="4.40" rx="0" fill="#f2f2f2" stroke="#555555" stroke-width="0.25"/>
+<text x="24.50" y="215.10" font-size="2.0" text-anchor="start" font-weight="bold" fill="#000">B. HS-001 SELECTOR, GSM INPUTS &amp; SET-POINTS</text>
+<text x="26.00" y="220.00" font-size="1.35" text-anchor="start" font-weight="bold" fill="#000">HS-001 contact</text>
+<text x="70.00" y="220.00" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">AUTO</text>
+<text x="80.00" y="220.00" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">TEST</text>
+<text x="90.00" y="220.00" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000">HAND</text>
+<text x="26.00" y="223.10" font-size="1.35" text-anchor="start" font-weight="normal" fill="#000">a: rung 1 (K2 chain)</text>
+<text x="70.00" y="223.10" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">X</text>
+<text x="80.00" y="223.10" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="90.00" y="223.10" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="26.00" y="226.20" font-size="1.35" text-anchor="start" font-weight="normal" fill="#000">b: rung 2 (bridge BP-001 H-L)</text>
+<text x="70.00" y="226.20" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="80.00" y="226.20" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">X</text>
+<text x="90.00" y="226.20" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">X</text>
+<text x="26.00" y="229.30" font-size="1.35" text-anchor="start" font-weight="normal" fill="#000">c: PLC I8 'AUTO'</text>
+<text x="70.00" y="229.30" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">X</text>
+<text x="80.00" y="229.30" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="90.00" y="229.30" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="26.00" y="232.40" font-size="1.35" text-anchor="start" font-weight="normal" fill="#000">d: PLC I12 'TEST'</text>
+<text x="70.00" y="232.40" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="80.00" y="232.40" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">X</text>
+<text x="90.00" y="232.40" font-size="1.35" text-anchor="middle" font-weight="normal" fill="#000">-</text>
+<text x="26.00" y="236.20" font-size="1.25" text-anchor="start" font-weight="normal" fill="#0047ab">3-position maintained, padlockable in AUTO. No OFF position (an OFF left selected would defeat the fail-safe).</text>
+<text x="26.00" y="238.00" font-size="1.25" text-anchor="start" font-weight="normal" fill="#0047ab">Isolation for maintenance is by Q-DC2 (lockable) whose aux contact (PLC I9) raises 'EMERGENCY AERATOR ISOLATED' alarm + SMS.</text>
+<text x="26.00" y="243.00" font-size="1.32" text-anchor="start" font-weight="bold" fill="#000">GSM ALM-001 (4 dry-contact inputs, own backup battery, 4G LTE):</text>
+<text x="26.00" y="245.50" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">DI1  K1B 21-22 NC   TNB SUPPLY FAILED           (independent of PLC)</text>
+<text x="26.00" y="248.00" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">DI2  K3 33-34 NO    EMERGENCY AERATION RUNNING  (independent of PLC)</text>
+<text x="26.00" y="250.50" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">DI3  PLC Q2 NO      COMMON FAULT (Q2 energised = healthy; alarm on OPEN)</text>
+<text x="26.00" y="253.00" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">DI4  K4 33-34 NO    BATTERY LOW SOC             (independent of PLC)</text>
+<text x="26.00" y="255.50" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">+ module power-fail alarm, daily heartbeat SMS, &gt;= 3 recipients, call-out escalation.</text>
+<text x="26.00" y="260.00" font-size="1.32" text-anchor="start" font-weight="bold" fill="#000">PRELIMINARY SET-POINTS (adjustable, TBC at commissioning):</text>
+<text x="26.00" y="262.50" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">DO-001: emergency start &lt; 4.0 mg/L; reset &gt;= 5.0 mg/L for 10 min; sensor fault (&lt;3.6 / &gt;21 mA) = DO LOW</text>
+<text x="26.00" y="265.00" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">FS-001L: low air pressure = 50 % of normal line pressure (TBD), 10 s delay;  FS-001H: blocked = 130 % (TBD), 30 s</text>
+<text x="26.00" y="267.50" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">FS-002: emergency air proven = 50 % of measured P-002A line pressure (TBD)</text>
+<text x="26.00" y="270.00" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">BP-001 LVD 11.0 V / restart 12.6 V (TBC vs BMS UVP);  BM-001 relay: close SOC &lt;= 40 %, open SOC &gt;= 60 %</text>
+<text x="26.00" y="272.50" font-size="1.32" text-anchor="start" font-weight="normal" fill="#000">Timers: T1 TNB stable 120 s; T2 primary air verified 300 s; T3 DO verified 600 s; T4 fail-to-start 30 s</text>
+<rect x="177.00" y="13.00" width="141.00" height="74.00" rx="0" fill="none" stroke="#555555" stroke-width="0.25"/>
+<rect x="177.00" y="13.00" width="141.00" height="4.40" rx="0" fill="#f2f2f2" stroke="#555555" stroke-width="0.25"/>
+<text x="178.50" y="16.10" font-size="2.0" text-anchor="start" font-weight="bold" fill="#000">C. PLC-001 I/O ASSIGNMENT (smart relay 12 V DC, 8DI/4DO + 4DI/4DO expansion)</text>
+<text x="180.00" y="21.00" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I1</text>
+<text x="188.00" y="21.00" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">K1B 11-14</text>
+<text x="210.00" y="21.00" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">TNB present</text>
+<text x="300.00" y="21.00" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="25.05" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I2</text>
+<text x="188.00" y="25.05" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">K1A 23-24</text>
+<text x="210.00" y="25.05" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Primary aerator circuit live</text>
+<text x="300.00" y="25.05" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="29.10" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I3</text>
+<text x="188.00" y="29.10" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">FS-001L</text>
+<text x="210.00" y="29.10" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Primary air pressure above low limit</text>
+<text x="300.00" y="29.10" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="33.15" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I4</text>
+<text x="188.00" y="33.15" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">FS-001H</text>
+<text x="210.00" y="33.15" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Primary air not blocked (below high limit)</text>
+<text x="300.00" y="33.15" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="37.20" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I5</text>
+<text x="188.00" y="37.20" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">K3 23-24</text>
+<text x="210.00" y="37.20" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Emergency air proven (FS-002)</text>
+<text x="300.00" y="37.20" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = running</text>
+<text x="180.00" y="41.25" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I6</text>
+<text x="188.00" y="41.25" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DO-001 R1</text>
+<text x="210.00" y="41.25" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DO above threshold (relay energised)</text>
+<text x="300.00" y="41.25" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="45.30" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I7</text>
+<text x="188.00" y="45.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">K4 23-24 NC</text>
+<text x="210.00" y="45.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Battery SOC above alarm level</text>
+<text x="300.00" y="45.30" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="49.35" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I8</text>
+<text x="188.00" y="49.35" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">HS-001 c</text>
+<text x="210.00" y="49.35" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Selector in AUTO</text>
+<text x="300.00" y="49.35" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = AUTO</text>
+<text x="180.00" y="53.40" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I9</text>
+<text x="188.00" y="53.40" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Q-DC2 aux</text>
+<text x="210.00" y="53.40" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Emergency aerator circuit not isolated</text>
+<text x="300.00" y="53.40" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="57.45" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I10</text>
+<text x="188.00" y="57.45" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DO-001 R2</text>
+<text x="210.00" y="57.45" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">DO sensor healthy</text>
+<text x="300.00" y="57.45" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = OK</text>
+<text x="180.00" y="61.50" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I11</text>
+<text x="188.00" y="61.50" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">S2 push-button</text>
+<text x="210.00" y="61.50" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Alarm reset / lamp test</text>
+<text x="300.00" y="61.50" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">pulse</text>
+<text x="180.00" y="65.55" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">I12</text>
+<text x="188.00" y="65.55" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">HS-001 d</text>
+<text x="210.00" y="65.55" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Selector in TEST</text>
+<text x="300.00" y="65.55" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555">1 = TEST</text>
+<line x1="178.00" y1="67.15" x2="317.00" y2="67.15" stroke="#555555" stroke-width="0.15" stroke-linecap="butt"/>
+<text x="180.00" y="69.60" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">Q1</text>
+<text x="188.00" y="69.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">-&gt; rung 1</text>
+<text x="210.00" y="69.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">PRIMARY AERATION VERIFIED (energise to hold standby)</text>
+<text x="300.00" y="69.60" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555"></text>
+<text x="180.00" y="73.65" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">Q2</text>
+<text x="188.00" y="73.65" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">-&gt; GSM DI3</text>
+<text x="210.00" y="73.65" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">COMMON HEALTHY (de-energise on any fault)</text>
+<text x="300.00" y="73.65" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555"></text>
+<text x="180.00" y="77.70" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">Q3</text>
+<text x="188.00" y="77.70" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">-&gt; rung 10</text>
+<text x="210.00" y="77.70" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Beacon / sounder ALM-002</text>
+<text x="300.00" y="77.70" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555"></text>
+<text x="180.00" y="81.75" font-size="1.45" text-anchor="start" font-weight="bold" fill="#000">Q4</text>
+<text x="188.00" y="81.75" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">-&gt; rung 11</text>
+<text x="210.00" y="81.75" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">Non-critical load enable (BP-002)</text>
+<text x="300.00" y="81.75" font-size="1.35" text-anchor="start" font-weight="normal" fill="#555555"></text>
+<text x="180.00" y="85.80" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">All inputs wired 'closed = healthy' (fail-safe): broken wire or lost sensor supply reads as a fault.</text>
+<rect x="177.00" y="90.00" width="141.00" height="110.00" rx="0" fill="none" stroke="#555555" stroke-width="0.25"/>
+<rect x="177.00" y="90.00" width="141.00" height="4.40" rx="0" fill="#f2f2f2" stroke="#555555" stroke-width="0.25"/>
+<text x="178.50" y="93.10" font-size="2.0" text-anchor="start" font-weight="bold" fill="#000">D. CONTROL SEQUENCE (PLC-001 function blocks)</text>
+<text x="180.00" y="97.50" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D1  NORMAL</text>
+<text x="183.00" y="99.95" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">Q1 = 1 -&gt; K2 energised -&gt; BP-001 OFF (P-002A standby). CH-001 floats battery. Q2 = 1. H1 on.</text>
+<text x="180.00" y="102.30" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D2  EMERGENCY START - Q1 drops (5 s debounce) on ANY of:</text>
+<text x="183.00" y="104.75" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">I1 = 0 TNB lost  |  I2 = 0 primary circuit dead/tripped  |  I3 = 0 &gt; 10 s air loss  |  I4 = 0 &gt; 30 s blocked diffuser</text>
+<text x="183.00" y="107.10" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">I6 = 0 DO &lt; 4.0 mg/L  |  I10 = 0 DO sensor fault  |  I8 = 0 not AUTO  |  I12 = 1 TEST  |  weekly exercise.</text>
+<text x="183.00" y="109.45" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">Hardwired (no PLC needed): TNB loss / primary circuit loss via K1A, air loss via FS-001L, PLC or F34 failure.</text>
+<text x="180.00" y="111.80" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D3  RUN VERIFICATION</text>
+<text x="183.00" y="114.25" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">If K2 de-energised and I5 = 0 after T4 = 30 s -&gt; CRITICAL 'EMERGENCY AERATOR FAIL' (Q2 = 0, Q3 = 1).</text>
+<text x="183.00" y="116.60" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">If Q1 = 1 and I5 = 1 &gt; 60 s -&gt; 'UNEXPECTED RUN' (K2 coil open or K2 NC welded, BP-001 failed ON).</text>
+<text x="180.00" y="118.95" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D4  RETURN TO STANDBY - Q1 = 1 only when ALL true continuously:</text>
+<text x="183.00" y="121.40" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">I1 = 1 for T1 = 120 s (TNB stable)  AND  I2 = 1  AND  I3 = 1 &amp; I4 = 1 for T2 = 300 s (primary air verified)</text>
+<text x="183.00" y="123.75" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">AND  I6 = 1 &amp; I10 = 1 for T3 = 600 s (DO &gt;= 5.0 mg/L)  AND  I8 = 1  AND  I12 = 0.  Any dropout restarts the timers.</text>
+<text x="183.00" y="126.10" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">If DO-001 is in fault, D4 is blocked -&gt; P-002A keeps running alongside P-001 (safe; on TNB the charger carries it).</text>
+<text x="180.00" y="128.45" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D5  LOW BATTERY</text>
+<text x="183.00" y="130.90" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">I7 = 0 (SOC &lt;= 40 %): Q4 = 0 sheds non-critical loads, alarm + SMS (GSM DI4 direct). P-002A continues</text>
+<text x="183.00" y="133.25" font-size="1.36" text-anchor="start" font-weight="normal" fill="#000">until BP-001 LVD; BMS UVP remains the final, never-bypassed protection. GSM backup battery sends final alarm.</text>
+<text x="180.00" y="135.60" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D6  WEEKLY EXERCISE (e.g. Tue 10:00, TNB present): Q1 = 0 for 5 min, check I5 within 30 s, log result + SMS on failure.</text>
+<text x="180.00" y="138.05" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D7  TEST (HS-001 TEST): forces RUN via rung 2 and drops K2; Q2 stays 1 for 60 min then 'LEFT IN TEST' alarm.</text>
+<text x="180.00" y="140.50" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D8  HAND: forces RUN via rung 2 independent of K2/PLC. 'NOT IN AUTO' alarm after 60 min.</text>
+<text x="180.00" y="142.95" font-size="1.36" text-anchor="start" font-weight="bold" fill="#000">D9  ALARM RESET (S2): silences ALM-002; latched alarms clear only when the cause has cleared.</text>
+<rect x="177.00" y="203.00" width="141.00" height="82.00" rx="0" fill="none" stroke="#555555" stroke-width="0.25"/>
+<rect x="177.00" y="203.00" width="141.00" height="4.40" rx="0" fill="#f2f2f2" stroke="#555555" stroke-width="0.25"/>
+<text x="178.50" y="206.10" font-size="2.0" text-anchor="start" font-weight="bold" fill="#000">E. SINGLE-FAILURE CHECK (fail-safe verification)</text>
+<text x="180.00" y="211.00" font-size="1.33" text-anchor="start" font-weight="bold" fill="#000">Failure</text>
+<text x="237.00" y="211.00" font-size="1.33" text-anchor="start" font-weight="bold" fill="#000">Effect on fish</text>
+<text x="280.00" y="211.00" font-size="1.33" text-anchor="start" font-weight="bold" fill="#000">Detection</text>
+<line x1="178.00" y1="212.20" x2="317.00" y2="212.20" stroke="#555555" stroke-width="0.15" stroke-linecap="butt"/>
+<text x="180.00" y="214.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">TNB supply lost</text>
+<text x="237.00" y="214.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">P-002A starts (K1A, K2 hardwired)</text>
+<text x="280.00" y="214.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">H4, GSM DI1+DI2</text>
+<text x="180.00" y="217.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">Primary aerator seized / hose burst</text>
+<text x="237.00" y="217.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">FS-001L opens rung 1 -&gt; RUN</text>
+<text x="280.00" y="217.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">PLC alarm, GSM DI2+DI3</text>
+<text x="180.00" y="220.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">Diffuser blocked (pressure high)</text>
+<text x="237.00" y="220.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">FS-001H via PLC -&gt; RUN</text>
+<text x="280.00" y="220.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">PLC alarm, GSM DI3</text>
+<text x="180.00" y="223.80" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">PLC-001 dead / F31 blown</text>
+<text x="237.00" y="223.80" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">Q1 opens -&gt; RUN; Q2 opens</text>
+<text x="280.00" y="223.80" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">GSM DI3 + DI2</text>
+<text x="180.00" y="227.00" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">F34 blown / K2 coil open-circuit</text>
+<text x="237.00" y="227.00" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">K2 de-energised -&gt; RUN</text>
+<text x="280.00" y="227.00" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">'unexpected run' D3, GSM DI2</text>
+<text x="180.00" y="230.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">K2 NC contact welded</text>
+<text x="237.00" y="230.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">P-002A runs continuously (safe)</text>
+<text x="280.00" y="230.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">'unexpected run' D3</text>
+<text x="180.00" y="233.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">K2 NC contact fails to make</text>
+<text x="237.00" y="233.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">HS-001 HAND bridges BP-001</text>
+<text x="280.00" y="233.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">fail-to-start D3, weekly test</text>
+<text x="180.00" y="236.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">BP-001 / DCDC-001 / P-002A fails</text>
+<text x="237.00" y="236.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#b00000">NO EMERGENCY AIR (residual risk)</text>
+<text x="280.00" y="236.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">fail-to-start D3 + SMS; spares</text>
+<text x="180.00" y="239.80" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">DO-001 fouled / failed</text>
+<text x="237.00" y="239.80" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">RUN (sensor fault = DO low)</text>
+<text x="280.00" y="239.80" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">PLC alarm, GSM DI3</text>
+<text x="180.00" y="243.00" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">FS-002 failed</text>
+<text x="237.00" y="243.00" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">aerator unaffected; false alarm</text>
+<text x="280.00" y="243.00" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">weekly exercise</text>
+<text x="180.00" y="246.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">Battery BMS trips (one pack)</text>
+<text x="237.00" y="246.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">other pack continues (2 x 100 Ah)</text>
+<text x="280.00" y="246.20" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">BM-001 current/voltage</text>
+<text x="180.00" y="249.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">Both BMS / F01 open</text>
+<text x="237.00" y="249.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#b00000">total DC loss (residual risk)</text>
+<text x="280.00" y="249.40" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">GSM own battery: power-fail SMS</text>
+<text x="180.00" y="252.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">Internet / 4G lost</text>
+<text x="237.00" y="252.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">none on control</text>
+<text x="280.00" y="252.60" font-size="1.33" text-anchor="start" font-weight="normal" fill="#000">heartbeat SMS missing; local beacon</text>
+<text x="180.00" y="256.20" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">Residual single points: BP-001, DCDC-001, P-002A, common bus. Mitigate: P-002B second</text>
+<text x="180.00" y="258.10" font-size="1.3" text-anchor="start" font-weight="normal" fill="#0047ab">aerator on own fuse, spare DCDC/BP on site, weekly exercise, optional BP bypass (DBR-001 sect. 10).</text>
+<rect x="320.00" y="10.00" width="90.00" height="58.00" rx="0" fill="none" stroke="#000000" stroke-width="0.4"/>
+<text x="321.50" y="13.60" font-size="2.2" text-anchor="start" font-weight="bold" fill="#000">LEGEND</text>
+<line x1="320.00" y1="15.00" x2="410.00" y2="15.00" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="323.00" y1="21.00" x2="325.50" y2="21.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="328.50" y1="21.00" x2="331.00" y2="21.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="325.50" y1="22.60" x2="325.50" y2="19.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="328.50" y1="22.60" x2="328.50" y2="19.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="335.00" y="21.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Normally-open contact (shown de-energised)</text>
+<line x1="323.00" y1="27.00" x2="325.50" y2="27.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="328.50" y1="27.00" x2="331.00" y2="27.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="325.50" y1="28.60" x2="325.50" y2="25.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="328.50" y1="28.60" x2="328.50" y2="25.40" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<line x1="324.60" y1="29.20" x2="329.40" y2="24.80" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="335.00" y="27.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Normally-closed contact (shown de-energised)</text>
+<line x1="321.00" y1="33.00" x2="323.00" y2="33.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<rect x="323.00" y="31.10" width="7.00" height="3.80" rx="0" fill="#fff" stroke="#000" stroke-width="0.35"/>
+<line x1="330.00" y1="33.00" x2="332.00" y2="33.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="326.50" y="33.60" font-size="1.45" text-anchor="middle" font-weight="bold" fill="#000">K</text>
+<text x="335.00" y="33.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Relay coil / device supply</text>
+<line x1="321.00" y1="39.00" x2="324.00" y2="39.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<circle cx="326.00" cy="39.00" r="2" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<line x1="324.60" y1="37.60" x2="327.40" y2="40.40" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="324.60" y1="40.40" x2="327.40" y2="37.60" stroke="#000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="328.00" y1="39.00" x2="332.00" y2="39.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="326.00" y="36.20" font-size="1.4" text-anchor="middle" font-weight="bold" fill="#000"></text>
+<text x="335.00" y="39.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Indicator lamp (LED, 12 V DC)</text>
+<rect x="323.00" y="43.70" width="6.00" height="2.60" rx="0" fill="#fff" stroke="#000" stroke-width="0.36000000000000004"/>
+<line x1="323.00" y1="45.00" x2="329.00" y2="45.00" stroke="#000" stroke-width="0.18" stroke-linecap="butt"/>
+<text x="326.00" y="42.80" font-size="1.35" text-anchor="middle" font-weight="bold" fill="#000"></text>
+<text x="335.00" y="45.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Fuse (TB-DC1 fused terminal)</text>
+<rect x="323.00" y="48.50" width="9.00" height="5.00" rx="0" fill="none" stroke="#b00000" stroke-width="0.35"/>
+<text x="335.00" y="51.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Terminal of power device (BP remote H / L)</text>
+<circle cx="327.00" cy="57.00" r="0.55" fill="#000" stroke="none"/>
+<line x1="323.00" y1="57.00" x2="331.00" y2="57.00" stroke="#000" stroke-width="0.32" stroke-linecap="butt"/>
+<text x="335.00" y="57.60" font-size="1.45" text-anchor="start" font-weight="normal" fill="#000">Connection / junction</text>
+<text x="321.50" y="62.60" font-size="1.35" text-anchor="start" font-weight="normal" fill="#0047ab">Blue text = functional description only (not wiring).</text>
+<rect x="320.00" y="70.00" width="90.00" height="142.00" rx="0" fill="none" stroke="#000000" stroke-width="0.4"/>
+<text x="321.50" y="73.60" font-size="2.2" text-anchor="start" font-weight="bold" fill="#000">NOTES</text>
+<line x1="320.00" y1="75.00" x2="410.00" y2="75.00" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
+<text x="321.50" y="78.60" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">1.</text>
+<text x="325.00" y="78.60" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">Fail-safe principle: the emergency aerator is commanded by REMOVING energy. K2</text>
+<text x="321.50" y="80.32" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="80.32" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">must be energised to keep P-002A in standby; every credible failure of the</text>
+<text x="321.50" y="82.04" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="82.04" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">control chain therefore results in emergency aeration.</text>
+<text x="321.50" y="84.31" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">2.</text>
+<text x="325.00" y="84.31" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">No DC motor current is switched by relay contacts. P-002A is switched</text>
+<text x="321.50" y="86.03" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="86.03" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">electronically by BP-001 remote input (signal level), eliminating DC arc /</text>
+<text x="321.50" y="87.75" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="87.75" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">contact-welding risk on the power path.</text>
+<text x="321.50" y="90.02" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">3.</text>
+<text x="325.00" y="90.02" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">BP-001 remote H/L logic per Victron Smart BatteryProtect manual: ON when H and</text>
+<text x="321.50" y="91.74" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="91.74" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">L are bridged (or L pulled to -, or H high). Confirm terminal use and remote</text>
+<text x="321.50" y="93.46" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="93.46" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">mode setting at detailed design (TBV).</text>
+<text x="321.50" y="95.73" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">4.</text>
+<text x="325.00" y="95.73" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">Relays: K2, K3, K4 12 V DC coil (operate &lt;= 9.6 V, TBC), sealed, plug-in with</text>
+<text x="321.50" y="97.45" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="97.45" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">LED and mechanical indicator, gold-flash contacts for low-level signals.</text>
+<text x="321.50" y="99.17" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="99.17" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">K1A/K1B 230 V AC coil, same family.</text>
+<text x="321.50" y="101.44" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">5.</text>
+<text x="325.00" y="101.44" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">PLC-001 shown as a generic 12 V DC smart relay with relay outputs (e.g.</text>
+<text x="321.50" y="103.16" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="103.16" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">Siemens LOGO! 12/24RCE + DM8 12/24R or equivalent). Verify supply range covers</text>
+<text x="321.50" y="104.88" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="104.88" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">10.0-14.6 V and brown-out behaviour.</text>
+<text x="321.50" y="107.15" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">6.</text>
+<text x="325.00" y="107.15" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">DO-001 controller must provide two relays: R1 DO alarm (energised when DO OK,</text>
+<text x="321.50" y="108.87" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="108.87" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">with hysteresis) and R2 sensor fault (energised when healthy).</text>
+<text x="321.50" y="111.14" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">7.</text>
+<text x="325.00" y="111.14" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">FS-001L and FS-001H may be one pressure transmitter with two trip relays, or</text>
+<text x="321.50" y="112.86" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="112.86" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">two pressure switches. Set-points TBD from measured line pressure at</text>
+<text x="321.50" y="114.58" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="114.58" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">commissioning.</text>
+<text x="321.50" y="116.85" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">8.</text>
+<text x="325.00" y="116.85" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">Timers and set-points are preliminary and shall be validated with the farm</text>
+<text x="321.50" y="118.57" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="118.57" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">operator against biomass, water temperature and aquaculture references</text>
+<text x="321.50" y="120.29" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="120.29" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">(DBR-001).</text>
+<text x="321.50" y="122.56" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">9.</text>
+<text x="325.00" y="122.56" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">All terminals in CP-001 shall be labelled to match this drawing. Wire colours</text>
+<text x="321.50" y="124.28" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="124.28" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">per MS IEC 60446 / IEC 60445 identification (TBC by designer).</text>
+<text x="321.50" y="126.55" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000">10.</text>
+<text x="325.00" y="126.55" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">This drawing is preliminary and NOT for construction. Read with TIL-PILOT-EL-</text>
+<text x="321.50" y="128.27" font-size="1.38" text-anchor="start" font-weight="bold" fill="#000"></text>
+<text x="325.00" y="128.27" font-size="1.38" text-anchor="start" font-weight="normal" fill="#000">SLD-001 and DBR-001.</text>
+<rect x="20.00" y="10.00" width="390.00" height="277.00" rx="0" fill="none" stroke="#000000" stroke-width="0.7"/>
+<text x="44.38" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">1</text>
+<text x="44.38" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">1</text>
+<text x="93.12" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">2</text>
+<text x="93.12" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">2</text>
+<text x="141.88" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">3</text>
+<text x="141.88" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">3</text>
+<text x="190.62" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">4</text>
+<text x="190.62" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">4</text>
+<text x="239.38" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">5</text>
+<text x="239.38" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">5</text>
+<text x="288.12" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">6</text>
+<text x="288.12" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">6</text>
+<text x="336.88" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">7</text>
+<text x="336.88" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">7</text>
+<text x="385.62" y="8.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">8</text>
+<text x="385.62" y="290.60" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">8</text>
+<text x="16.50" y="33.08" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">A</text>
+<text x="413.50" y="33.08" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">A</text>
+<text x="16.50" y="79.25" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">B</text>
+<text x="413.50" y="79.25" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">B</text>
+<text x="16.50" y="125.42" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">C</text>
+<text x="413.50" y="125.42" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">C</text>
+<text x="16.50" y="171.58" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">D</text>
+<text x="413.50" y="171.58" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">D</text>
+<text x="16.50" y="217.75" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">E</text>
+<text x="413.50" y="217.75" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">E</text>
+<text x="16.50" y="263.92" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">F</text>
+<text x="413.50" y="263.92" font-size="2" text-anchor="middle" font-weight="normal" fill="#555555">F</text>
+<line x1="68.75" y1="10.00" x2="68.75" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="68.75" y1="287.00" x2="68.75" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="117.50" y1="10.00" x2="117.50" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="117.50" y1="287.00" x2="117.50" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="166.25" y1="10.00" x2="166.25" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="166.25" y1="287.00" x2="166.25" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="215.00" y1="10.00" x2="215.00" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="215.00" y1="287.00" x2="215.00" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="263.75" y1="10.00" x2="263.75" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="263.75" y1="287.00" x2="263.75" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="312.50" y1="10.00" x2="312.50" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="312.50" y1="287.00" x2="312.50" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="361.25" y1="10.00" x2="361.25" y2="8.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="361.25" y1="287.00" x2="361.25" y2="289.00" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="20.00" y1="56.17" x2="18.00" y2="56.17" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="410.00" y1="56.17" x2="412.00" y2="56.17" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="20.00" y1="102.33" x2="18.00" y2="102.33" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="410.00" y1="102.33" x2="412.00" y2="102.33" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="20.00" y1="148.50" x2="18.00" y2="148.50" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="410.00" y1="148.50" x2="412.00" y2="148.50" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="20.00" y1="194.67" x2="18.00" y2="194.67" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="410.00" y1="194.67" x2="412.00" y2="194.67" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="20.00" y1="240.83" x2="18.00" y2="240.83" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="410.00" y1="240.83" x2="412.00" y2="240.83" stroke="#555555" stroke-width="0.2" stroke-linecap="butt"/>
+<rect x="320.00" y="226.00" width="90.00" height="61.00" rx="0" fill="none" stroke="#000000" stroke-width="0.6"/>
+<line x1="320.00" y1="232.00" x2="410.00" y2="232.00" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
+<text x="321.50" y="228.60" font-size="1.4" text-anchor="start" font-weight="normal" fill="#555555">PROJECT</text>
+<text x="321.50" y="231.00" font-size="1.75" text-anchor="start" font-weight="bold" fill="#000">TILAPIA AQUACULTURE PILOT PROJECT - KEMAMAN, TERENGGANU, MALAYSIA</text>
+<text x="321.50" y="234.40" font-size="1.4" text-anchor="start" font-weight="normal" fill="#555555">DRAWING TITLE</text>
+<text x="321.50" y="237.40" font-size="2.35" text-anchor="start" font-weight="bold" fill="#000">DEDICATED DC AUTOMATIC EMERGENCY AERATION</text>
+<text x="321.50" y="240.30" font-size="2.35" text-anchor="start" font-weight="bold" fill="#000">BACKUP SYSTEM - CONTROL SCHEMATIC</text>
+<text x="321.50" y="243.20" font-size="2.35" text-anchor="start" font-weight="bold" fill="#000">RELAY LOGIC &amp; FAIL-SAFE OPERATION</text>
+<line x1="320.00" y1="248.50" x2="410.00" y2="248.50" stroke="#000000" stroke-width="0.25" stroke-linecap="butt"/>
+<line x1="320.00" y1="253.70" x2="410.00" y2="253.70" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="321.50" y="250.40" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">DRAWING No.</text>
+<text x="321.50" y="252.80" font-size="2.4" text-anchor="start" font-weight="bold" fill="#000">TIL-PILOT-EL-CSD-002</text>
+<line x1="382.00" y1="248.50" x2="382.00" y2="253.70" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="383.50" y="250.40" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">REV</text>
+<text x="383.50" y="252.80" font-size="2.4" text-anchor="start" font-weight="bold" fill="#000">00</text>
+<line x1="320.00" y1="258.90" x2="410.00" y2="258.90" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="321.50" y="255.60" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">STATUS</text>
+<text x="321.50" y="258.00" font-size="1.9" text-anchor="start" font-weight="bold" fill="#b00000">PRELIMINARY - FOR ENGINEERING REVIEW</text>
+<line x1="382.00" y1="253.70" x2="382.00" y2="258.90" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="383.50" y="255.60" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">SHEET</text>
+<text x="383.50" y="258.00" font-size="1.9" text-anchor="start" font-weight="bold" fill="#000">1 OF 1</text>
+<line x1="320.00" y1="264.10" x2="410.00" y2="264.10" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="321.50" y="260.80" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">SCALE</text>
+<text x="321.50" y="263.20" font-size="1.9" text-anchor="start" font-weight="bold" fill="#000">NTS</text>
+<line x1="382.00" y1="258.90" x2="382.00" y2="264.10" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="383.50" y="260.80" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">SIZE</text>
+<text x="383.50" y="263.20" font-size="1.9" text-anchor="start" font-weight="bold" fill="#000">A3 (420 x 297)</text>
+<line x1="320.00" y1="269.30" x2="410.00" y2="269.30" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="321.50" y="266.00" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">DATE</text>
+<text x="321.50" y="268.40" font-size="1.9" text-anchor="start" font-weight="bold" fill="#000">2026-12-10</text>
+<line x1="382.00" y1="264.10" x2="382.00" y2="269.30" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="383.50" y="266.00" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">DISCIPLINE</text>
+<text x="383.50" y="268.40" font-size="1.9" text-anchor="start" font-weight="bold" fill="#000">ELECTRICAL</text>
+<text x="321.20" y="271.30" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">DESIGNED</text>
+<text x="321.20" y="274.10" font-size="1.8" text-anchor="start" font-weight="bold" fill="#000">TBD</text>
+<line x1="342.50" y1="269.30" x2="342.50" y2="275.30" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="343.70" y="271.30" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">CHECKED</text>
+<text x="343.70" y="274.10" font-size="1.8" text-anchor="start" font-weight="bold" fill="#000">TBD</text>
+<line x1="365.00" y1="269.30" x2="365.00" y2="275.30" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="366.20" y="271.30" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">APPROVED (CP)</text>
+<text x="366.20" y="274.10" font-size="1.8" text-anchor="start" font-weight="bold" fill="#000">TBD</text>
+<line x1="387.50" y1="269.30" x2="387.50" y2="275.30" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="388.70" y="271.30" font-size="1.3" text-anchor="start" font-weight="normal" fill="#555555">ST REG. No.</text>
+<text x="388.70" y="274.10" font-size="1.8" text-anchor="start" font-weight="bold" fill="#000">TBD</text>
+<line x1="320.00" y1="275.30" x2="410.00" y2="275.30" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="321.50" y="277.50" font-size="1.35" text-anchor="start" font-weight="normal" fill="#000">REFERENCES: SLD-001 single line diagram; DBR-001 design basis; REG-001 registers</text>
+<text x="321.50" y="279.50" font-size="1.35" text-anchor="start" font-weight="normal" fill="#b00000">NOT FOR CONSTRUCTION. Valid only after verification and approval by a competent</text>
+<text x="321.50" y="281.20" font-size="1.35" text-anchor="start" font-weight="normal" fill="#b00000">electrical professional registered with Suruhanjaya Tenaga.</text>
+<rect x="320.00" y="214.00" width="90.00" height="12.00" rx="0" fill="none" stroke="#000000" stroke-width="0.4"/>
+<line x1="320.00" y1="218.00" x2="410.00" y2="218.00" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="328.00" y1="214.00" x2="328.00" y2="226.00" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="346.00" y1="214.00" x2="346.00" y2="226.00" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="394.00" y1="214.00" x2="394.00" y2="226.00" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<line x1="402.00" y1="214.00" x2="402.00" y2="226.00" stroke="#000000" stroke-width="0.2" stroke-linecap="butt"/>
+<text x="321.00" y="216.90" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">REV</text>
+<text x="329.00" y="216.90" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">DATE</text>
+<text x="347.00" y="216.90" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">DESCRIPTION</text>
+<text x="395.00" y="216.90" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">BY</text>
+<text x="403.00" y="216.90" font-size="1.4" text-anchor="start" font-weight="bold" fill="#000">CHK</text>
+<text x="321.00" y="221.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">00</text>
+<text x="329.00" y="221.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">2026-12-10</text>
+<text x="347.00" y="221.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">PRELIMINARY - FOR ENGINEERING REVIEW</text>
+<text x="395.00" y="221.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">TBD</text>
+<text x="403.00" y="221.30" font-size="1.4" text-anchor="start" font-weight="normal" fill="#000">TBD</text>
+</svg>
