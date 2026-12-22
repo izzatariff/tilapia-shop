@@ -1,0 +1,51 @@
+// Real Postgres (localhost:54398, database `shop`) + the built site. Never point this at the live database: it drops tables.
+// Needs: npm i --no-save pg playwright; VITE_SUPABASE_URL=http://localhost:54399 VITE_SUPABASE_ANON_KEY=anon npx vite build --outDir tests/dist
+const {pool,as,start,bearer}=require('./fake-supabase.cjs'),fs=require('fs'),assert=require('assert');const {chromium,devices}=require('playwright');
+const SQL=f=>fs.readFileSync(require('path').join(__dirname,'../supabase',f),'utf8');let n=0;const ok=(l,v)=>{assert(v,l);console.log('ok',++n,l)};
+const obf=s=>{const K='TiLaPiAiZzAtFaRmTeRn2026';return Buffer.from([...s].map((c,i)=>String.fromCharCode(c.charCodeAt(0)^K.charCodeAt(i%K.length))).join(''),'utf8').toString('base64')};
+const prod=[{id:'p1',name:'Tilapia Segar',desc:'x',price:18,cost:10,unit:'kg',stock:5,emoji:'🐟',category:'segar',active:true},{id:'p9',name:'Rahsia',price:1,cost:1,unit:'kg',stock:9,active:false}];
+const legacy=[{id:'ORD-0001',createdAt:'2026-12-22T01:00:00Z',items:[{id:'p1',name:'Tilapia Segar',price:18,qty:1,unit:'kg',subtotal:18}],subtotal:18,deliveryFee:0,total:18,status:'processing',customer:{_n:obf('Pelanggan Lama'),_p:obf('0123456789'),_a:'',_o:'',delivery:'pickup'}}];
+const cust=(o={})=>({name:'Ali Ujian',phone:'0123456789',address:'',notes:'',delivery:'pickup',pdpa:true,...o});
+const place=(items,c=cust(),z=null)=>as('',q=>q.query('select public.place_order($1,$2,$3) v',[JSON.stringify(items),JSON.stringify(c),z])).then(r=>r.rows[0].v);
+const fails=async(p,re)=>{try{await p;return false}catch(e){return re.test(e.message)}};
+(async()=>{
+await pool.query(`drop schema if exists auth cascade;drop table if exists shop_admins,tilapia_kv cascade;create schema auth;create table auth.users(id uuid primary key,email text);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.uid',true),'')::uuid$$;
+do $$begin create role anon;create role authenticated;exception when duplicate_object then null;end$$;grant usage on schema auth,public to anon,authenticated;
+create table tilapia_kv(key text primary key,value jsonb,updated_at timestamptz default now());alter table tilapia_kv enable row level security;create policy "open to all" on tilapia_kv for all using(true) with check(true);grant all on tilapia_kv to anon,authenticated;
+insert into auth.users values('11111111-1111-1111-1111-111111111111','admin@x.my'),('22222222-2222-2222-2222-222222222222','lain@x.my')`);
+for(const[k,v]of Object.entries({'tilapia:v3:products':prod,'tilapia:v3:orders':legacy,'tilapia:v4:seq':{counter:1},'tilapia:v3:shop':{name:'Kedai Ujian',phone:'0111234567',minOrder:10,lowStockThreshold:1},'tilapia:v4:zones':[{id:'z1',name:'Bandar',fee:5}]}))await pool.query('insert into tilapia_kv values($1,$2)',[k,JSON.stringify(v)]);
+ok('BEFORE: any visitor can read orders (the reported hole)',(await as('',c=>c.query("select 1 from tilapia_kv where key='tilapia:v3:orders'"))).rowCount===1);
+await pool.query(SQL('1_prepare.sql'));await pool.query(SQL('1_prepare.sql'));
+ok('step 1 is repeatable and the old site still reads and writes',(await as('',c=>c.query("update tilapia_kv set updated_at=now() where key='tilapia:v3:orders'"))).rowCount===1);
+ok('lock refuses to run without an admin',await fails(pool.query(SQL('2_lock.sql')),/Belum ada admin/));
+await pool.query("insert into shop_admins select id from auth.users where email='admin@x.my'");await pool.query(SQL('2_lock.sql'));
+ok('visitor reads 0 rows',(await as('',c=>c.query('select * from tilapia_kv'))).rowCount===0);
+for(const q of ["update tilapia_kv set value='[]'","delete from tilapia_kv","insert into tilapia_kv values('a','1')","insert into shop_admins values('22222222-2222-2222-2222-222222222222')","select * from shop_admins","select kv_get('tilapia:v3:orders',null)"])ok('visitor denied: '+q.slice(0,45),await fails(as('',c=>c.query(q)),/permission denied/));
+const other=bearer('lain@x.my');ok('signed-in non-admin reads 0, updates 0',(await as(other,c=>c.query('select * from tilapia_kv'))).rowCount===0&&(await as(other,c=>c.query("update tilapia_kv set value='[]'"))).rowCount===0);
+ok('non-admin cannot make self admin',await fails(as(other,c=>c.query("insert into shop_admins values(auth.uid())")),/permission denied/));
+const pub=JSON.stringify((await as('',c=>c.query('select shop_public() v'))).rows[0].v);ok('public shop has no cost, hidden product, order or customer',!/cost|Rahsia|ORD-|customer/.test(pub)&&/"reserved"/.test(pub));
+const o=await place([{id:'p1',qty:1,price:0.01,subtotal:0}]);ok('tampered price ignored',o.total===18&&o.id==='ORD-0002'&&o.track.length===32);
+for(const[l,i,c,z,re]of[['negative qty',[{id:'p1',qty:-1}],,,/Kuantiti/],['too much stock',[{id:'p1',qty:4}],,,/Stok/],['hidden product',[{id:'p9',qty:9}],,,/Produk/],['no PDPA',[{id:'p1',qty:1}],cust({pdpa:false}),,/PDPA/],['bad phone',[{id:'p1',qty:1}],cust({phone:'abc'}),,/telefon/],['fake zone',[{id:'p1',qty:1}],cust({delivery:'delivery',address:'a'}),'zz',/Zon/],['below minimum',[{id:'p1',qty:0.1}],,,/minimum/],['duplicate line',[{id:'p1',qty:1},{id:'p1',qty:1}],,,/berulang/],['empty',[],,,/Troli/],['null items',null,,,/Troli/]])ok('refused: '+l,await fails(place(i,c||undefined,z),re));
+const rs=await Promise.allSettled(Array.from({length:12},(_,i)=>place([{id:'p1',qty:1}],cust({phone:'01'+(20000000+i)}))));ok('12 simultaneous orders, 3 kg left: exactly 3 accepted, unique numbers',rs.filter(r=>r.status==='fulfilled').length===3&&new Set(rs.filter(r=>r.value).map(r=>r.value.id)).size===3);
+const tr=(i,t)=>as('',c=>c.query('select track_order($1,$2) v',[i,t])).then(r=>r.rows[0]?.v);
+ok('tracking needs the secret; reveals no phone',!(await tr(o.id,''))&&!(await tr(o.id,'x'))&&(await tr(o.id,o.track)).customer.name==='Ali Ujian'&&!/012345|phone/.test(JSON.stringify(await tr(o.id,o.track))));
+ok('old order: status only, no name',(await tr('ORD-0001','')).customer.name==='');
+await pool.query(`update tilapia_kv set value=jsonb_set(value,'{0,stock}','50') where key='tilapia:v3:products'`);
+await start();const b=await chromium.launch();const mk=async()=>{const c=await b.newContext({...devices['Pixel 7'],locale:'ms-MY'});await c.route('https://cdn.tailwindcss.com/**',r=>r.fulfill({body:'',contentType:'text/javascript'}));c.setDefaultTimeout(6000);const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(String(e)));p.bodies=[];p.on('response',async r=>{if(/rest\/v1/.test(r.url()))p.bodies.push(await r.text().catch(()=>''))});return p};
+const U='http://localhost:54399/';const buyer=await mk();await buyer.goto(U);await buyer.getByText('Tilapia Segar').first().waitFor();
+const add=buyer.getByRole('button',{name:/tambah|\+|add/i});await add.first().click();await buyer.waitForTimeout(200);if(process.env.DBG){console.log(await buyer.evaluate(()=>document.body.innerText));console.log(await buyer.$$eval('button',x=>x.map(e=>(e.getAttribute('aria-label')||'')+'|'+e.innerText.replace(/\n/g,' '))))}
+await buyer.getByRole('button',{name:/Lihat Cart/}).click();await buyer.getByPlaceholder('Cth: Ahmad bin Ali').fill('Siti Pelayar');await buyer.getByPlaceholder('01X-XXXXXXX').fill('0139876543');await buyer.locator('input[type=checkbox]').check();await buyer.getByRole('button',{name:/hantar|sahkan|order/i}).last().click();await buyer.getByText(/ORD-0006/).first().waitFor();ok('buyer places an order in the browser',true);
+ok('buyer browser never receives other customers',!/Pelanggan Lama|Ali Ujian|"_n"/.test(buyer.bodies.join())&&!buyer.errs.length);
+const t=(await pool.query("select value->0->>'track' t from tilapia_kv where key='tilapia:v3:orders'")).rows[0].t;await buyer.goto(U+'?track=ORD-0006&t='+t);await buyer.getByText('Order Diterima').waitFor();ok('tracking page works',await buyer.getByText('Siti Pelayar').isVisible());
+await buyer.goto(U+'?track=ORD-0006');await buyer.getByText('Order Tidak Dijumpai').waitFor();ok('guessed order number shows nothing',true);
+const ad=await mk();const login=async(e,p)=>{await ad.getByLabel('Email admin').fill(e);await ad.getByLabel('Kata laluan').fill(p);await ad.getByRole('button',{name:'Masuk'}).click()};
+await ad.goto(U);await ad.getByRole('button',{name:'Admin login'}).click();await login('admin@x.my','1234');await ad.getByText('Email atau kata laluan salah').waitFor();ok('wrong password refused',true);
+await login('lain@x.my','kata-laluan-kuat');await ad.getByText('bukan admin kedai').waitFor();ok('real account that is not admin refused',true);
+await login('admin@x.my','kata-laluan-kuat');await ad.getByText('● LIVE').waitFor();await ad.getByRole('button',{name:/^Orders/}).click();await ad.getByText('Siti Pelayar').first().waitFor();ok('admin sees new orders and old scrambled ones',await ad.getByText('Pelanggan Lama').first().isVisible());
+await ad.reload();await ad.getByText('● LIVE').waitFor();ok('admin stays signed in on own device',true);
+const v=await mk();await v.goto(U);await v.getByText('Tilapia Segar').first().waitFor();ok('ANOTHER VISITOR while admin is signed in: ordinary shop, not admin',await v.getByText('● LIVE').count()===0&&!/Siti|ORD-/.test(v.bodies.join()));
+const before=(await pool.query("select jsonb_array_length(value) l from tilapia_kv where key='tilapia:v3:orders'")).rows[0].l;await place([{id:'p1',qty:1}],cust({name:'Masuk Langsung',phone:'0177777777'}));await ad.getByRole('button',{name:/^Orders/}).click();await ad.getByText('Masuk Langsung').first().waitFor({timeout:15000});ok('live polling shows a new order',before===6);
+await ad.getByRole('button',{name:'Logout'}).click();await ad.getByText('Selamat Datang').waitFor();ok('logout returns to the public shop with no customer data',await ad.getByText('● LIVE').count()===0&&!/Siti/.test(await ad.content())&&!ad.errs.length);
+await v.route('**/rpc/shop_public',r=>r.abort());await v.reload();await v.getByText('Kedai tidak dapat dimuatkan').waitFor();ok('outage shows an error, not made-up stock',true);
+console.log('ALL',n,'PASSED');await b.close();process.exit(0)})().catch(e=>{console.error('FAIL',e.message.slice(0,900));process.exit(1)});

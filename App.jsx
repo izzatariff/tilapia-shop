@@ -58,45 +58,41 @@ const K = {
   ZONES:    'tilapia:v4:zones',
 };
 
-const sGet = async (key, fallback, shared = false) => {
-  try {
-    const { data, error } = await supabase
-      .from('tilapia_kv')
-      .select('value')
-      .eq('key', key)
-      .maybeSingle();
-    if (error || !data) return fallback;
-    return data.value ?? fallback;
-  } catch { return fallback; }
+// Admin only: the database refuses these for everyone else. Errors throw, so a failed read can
+// never be mistaken for "no data" and then saved back over the real data.
+const sGet = async (key, fallback) => {
+  const { data, error } = await supabase.from('tilapia_kv').select('value').eq('key', key).maybeSingle();
+  if (error) throw error;
+  return data?.value ?? fallback;
 };
 
-const sSet = async (key, val, shared = false) => {
-  try {
-    const { error } = await supabase
-      .from('tilapia_kv')
-      .upsert({ key, value: val, updated_at: new Date().toISOString() }, { onConflict: 'key' });
-    return !error;
-  } catch { return false; }
+const sSet = async (key, val) => {
+  const { error } = await supabase
+    .from('tilapia_kv')
+    .upsert({ key, value: val, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  if (error) throw error;
+};
+
+const rpc = async (fn, args) => {
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) throw error;
+  return data;
+};
+
+// Per-device data (cart, preferences, seen orders) stays on the device.
+const lGet = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+};
+const lSet = (key, val) => {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 };
 
 /* ============================================================
-   CRYPTO-LIGHT — PIN hash + PII obfuscation (preserved from v3)
+   LEGACY ORDER FORMAT — older orders stored customer details scrambled.
+   Scrambling is not protection; the database rules are. Kept only to read old orders.
    ============================================================ */
 
-const hashPin = (pin) => {
-  let h = 5381;
-  for (let i = 0; i < pin.length; i++) h = ((h << 5) + h) ^ pin.charCodeAt(i);
-  return (h >>> 0).toString(36);
-};
-
 const OBFUS_KEY = 'TiLaPiAiZzAtFaRmTeRn2026';
-const obfus = (str) => {
-  if (!str) return '';
-  let out = '';
-  for (let i = 0; i < str.length; i++)
-    out += String.fromCharCode(str.charCodeAt(i) ^ OBFUS_KEY.charCodeAt(i % OBFUS_KEY.length));
-  try { return btoa(unescape(encodeURIComponent(out))); } catch { return ''; }
-};
 const deobfus = (enc) => {
   if (!enc) return '';
   try {
@@ -108,18 +104,6 @@ const deobfus = (enc) => {
   } catch { return ''; }
 };
 
-const encryptOrder = (order) => ({
-  ...order,
-  customer: {
-    _n: obfus(order.customer.name),
-    _p: obfus(order.customer.phone),
-    _a: obfus(order.customer.address || ''),
-    _o: obfus(order.customer.notes || ''),
-    delivery: order.customer.delivery,
-    zone: order.customer.zone || '',
-    pdpa: order.customer.pdpa || false,
-  },
-});
 const decryptOrder = (o) => {
   if (!o.customer) return o;
   if (o.customer._n) {
@@ -154,9 +138,9 @@ const uid = (prefix = '') => {
 
 // Generate sequential ORD-0001 style number
 const genOrderNum = async () => {
-  const seq = await sGet(K.SEQ, { counter: 0 }, true);
+  const seq = await sGet(K.SEQ, { counter: 0 });
   const next = (seq.counter || 0) + 1;
-  await sSet(K.SEQ, { counter: next }, true);
+  await sSet(K.SEQ, { counter: next });
   return `ORD-${String(next).padStart(4, '0')}`;
 };
 
@@ -391,12 +375,13 @@ const waUrlToShop = (shopPhone, text) => {
 };
 
 // Build shareable tracking URL
-const buildTrackUrl = (orderId) => {
+const buildTrackUrl = (order) => {
+  const q = `?track=${encodeURIComponent(order.id)}${order.track ? `&t=${order.track}` : ''}`;
   try {
     const base = window.location.origin + window.location.pathname;
-    return `${base}?track=${encodeURIComponent(orderId)}`;
+    return base + q;
   } catch {
-    return `?track=${encodeURIComponent(orderId)}`;
+    return q;
   }
 };
 
@@ -409,7 +394,7 @@ const WA_TEMPLATES = {
     ``,
     `Kami akan maklumkan bila ikan dah siap. Terima kasih!`,
     ``,
-    `🔗 Semak status: ${buildTrackUrl(o.id)}`,
+    `🔗 Semak status: ${buildTrackUrl(o)}`,
   ].join('\n'),
 
   ready_pickup: (o, shop) => [
@@ -540,15 +525,12 @@ const DEFAULT_SHOP = {
 };
 
 const DEFAULT_PREFS = { sound: true, notif: true, vibrate: true };
-const DEFAULT_ADMIN = { pinHash: hashPin('1234'), sessionUntil: 0, failedAttempts: 0, lockedUntil: 0 };
+const MIN_PASSWORD = 10;
 const DEFAULT_ZONES = [
   { id: 'z1', name: 'Dalam Bandar (<5km)', fee: 5 },
   { id: 'z2', name: 'Kawasan Tengah (5-15km)', fee: 10 },
   { id: 'z3', name: 'Jauh (>15km)', fee: 20 },
 ];
-const SESSION_HOURS = 24;
-const MAX_PIN_ATTEMPTS = 5;
-const PIN_LOCKOUT_MINUTES = 15;
 
 const CATEGORIES = [
   { k: 'all', l: 'Semua' },
@@ -603,11 +585,10 @@ export default function App() {
 }
 
 function AppInner() {
-  // Check URL for tracking mode (public, no PIN needed)
+  // Check URL for tracking mode (public, no login needed)
   const trackingOrderId = useMemo(() => {
     try {
-      const params = new URLSearchParams(window.location.search);
-      return params.get('track');
+      return new URLSearchParams(window.location.search).get('track');
     } catch { return null; }
   }, []);
 
@@ -615,7 +596,9 @@ function AppInner() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [shop, setShop] = useState(DEFAULT_SHOP);
-  const [admin, setAdmin] = useState(DEFAULT_ADMIN);
+  const [reserved, setReserved] = useState({}); // buyer view: quantity held by open orders
+  const [trackedOrder, setTrackedOrder] = useState(null);
+  const [loadError, setLoadError] = useState(false);
   const [prefs, setPrefs] = useState(DEFAULT_PREFS);
   const [auditLog, setAuditLog] = useState([]);
   const [ledger, setLedger] = useState([]);
@@ -642,81 +625,102 @@ function AppInner() {
     setTimeout(() => mountedRef.current && setToast(null), 2500);
   }, []);
 
-  /* --- initial load --- */
+  /* --- load --- */
+  const loadPublic = useCallback(async () => {
+    const pub = await rpc('shop_public');
+    if (!mountedRef.current) return;
+    setProducts(pub.products || []);
+    setShop({ ...DEFAULT_SHOP, ...pub.shop });
+    setZones(pub.zones?.length ? pub.zones : DEFAULT_ZONES);
+    setReserved(pub.reserved || {});
+  }, []);
+
+  const loadAdmin = useCallback(async () => {
+    const [p, o, sh, au, le, zn] = await Promise.all([
+      sGet(K.PRODUCTS, DEFAULT_PRODUCTS),
+      sGet(K.ORDERS, []),
+      sGet(K.SHOP, DEFAULT_SHOP),
+      sGet(K.AUDIT, []),
+      sGet(K.LEDGER, []),
+      sGet(K.ZONES, DEFAULT_ZONES),
+    ]);
+    if (!mountedRef.current) return;
+    const list = o.map(decryptOrder);
+    setProducts(p.map(prod => ({ ...prod, cost: Number(prod.cost) || 0 })));
+    setOrders(list);
+    setShop({ ...DEFAULT_SHOP, ...sh });
+    setAuditLog(au);
+    setLedger(le);
+    setZones(zn.length > 0 ? zn : DEFAULT_ZONES);
+    const pr = { ...DEFAULT_PREFS, ...lGet(K.PREFS, {}) };
+    setPrefs(pr);
+    prefsRef.current = pr;
+    seenRef.current = new Set(lGet(K.SEEN, list.map(x => x.id)));
+  }, []);
+
   useEffect(() => {
     mountedRef.current = true;
     (async () => {
-      const [p, oEnc, sh, ad, pr, seen, au, le, zn] = await Promise.all([
-        sGet(K.PRODUCTS, DEFAULT_PRODUCTS, true),
-        sGet(K.ORDERS, [], true),
-        sGet(K.SHOP, DEFAULT_SHOP, true),
-        sGet(K.ADMIN, DEFAULT_ADMIN, false),
-        sGet(K.PREFS, DEFAULT_PREFS, false),
-        sGet(K.SEEN, [], false),
-        sGet(K.AUDIT, [], false),
-        sGet(K.LEDGER, [], true),
-        sGet(K.ZONES, DEFAULT_ZONES, true),
-      ]);
-      if (!mountedRef.current) return;
-
-      // Backfill cost field for legacy products
-      const productsWithCost = p.map(prod => ({ ...prod, cost: Number(prod.cost) || 0 }));
-
-      setProducts(productsWithCost);
-      setOrders(oEnc.map(decryptOrder));
-      setShop({ ...DEFAULT_SHOP, ...sh });
-      setAdmin({ ...DEFAULT_ADMIN, ...ad });
-      setPrefs({ ...DEFAULT_PREFS, ...pr });
-      prefsRef.current = { ...DEFAULT_PREFS, ...pr };
-      seenRef.current = new Set(seen);
-      setAuditLog(au);
-      setLedger(le);
-      setZones(zn.length > 0 ? zn : DEFAULT_ZONES);
-
-      // Auto-resume admin session if still valid (skip in tracking mode)
-      if (!trackingOrderId && ad?.sessionUntil && ad.sessionUntil > Date.now()) {
-        setMode('admin');
-        setAdminUnlocked(true);
+      try {
+        if (trackingOrderId) {
+          const token = new URLSearchParams(window.location.search).get('t') || '';
+          setTrackedOrder(await rpc('track_order', { p_id: trackingOrderId, p_token: token }));
+          await loadPublic();
+        } else {
+          const { data } = await supabase.auth.getSession();
+          if (data.session && await rpc('is_shop_admin')) {
+            await loadAdmin();
+            setMode('admin');
+            setAdminUnlocked(true);
+          } else {
+            await loadPublic();
+          }
+        }
+      } catch {
+        setLoadError(true);
       }
       setLoading(false);
     })();
     return () => { mountedRef.current = false; stopTitleFlash(); };
-  }, [trackingOrderId]);
+  }, [trackingOrderId, loadPublic, loadAdmin]);
+
+  // Any failed read/save is shown instead of silently looking successful.
+  useEffect(() => {
+    const onFail = () => showToast('⚠️ Tidak berjaya disimpan/dimuat. Semak internet atau login semula.', 'error');
+    window.addEventListener('unhandledrejection', onFail);
+    return () => window.removeEventListener('unhandledrejection', onFail);
+  }, [showToast]);
 
   /* --- save helpers --- */
   const saveProducts = useCallback(async (next) => {
     setProducts(next);
-    await sSet(K.PRODUCTS, next, true);
+    await sSet(K.PRODUCTS, next);
   }, []);
   const saveOrders = useCallback(async (next) => {
     setOrders(next);
-    await sSet(K.ORDERS, next.map(encryptOrder), true);
+    await sSet(K.ORDERS, next);
   }, []);
   const saveShop = useCallback(async (next) => {
     setShop(next);
-    await sSet(K.SHOP, next, true);
-  }, []);
-  const saveAdmin = useCallback(async (next) => {
-    setAdmin(next);
-    await sSet(K.ADMIN, next, false);
+    await sSet(K.SHOP, next);
   }, []);
   const savePrefs = useCallback(async (next) => {
     setPrefs(next);
     prefsRef.current = next;
-    await sSet(K.PREFS, next, false);
+    lSet(K.PREFS, next);
   }, []);
   const saveZones = useCallback(async (next) => {
     setZones(next);
-    await sSet(K.ZONES, next, true);
+    await sSet(K.ZONES, next);
   }, []);
   const saveSeen = useCallback(async () => {
-    await sSet(K.SEEN, Array.from(seenRef.current), false);
+    lSet(K.SEEN, Array.from(seenRef.current));
   }, []);
   const addAudit = useCallback(async (action, detail) => {
     const entry = { id: uid(), at: new Date().toISOString(), action, detail };
     setAuditLog(prev => {
       const next = [entry, ...prev].slice(0, 200);
-      sSet(K.AUDIT, next, false);
+      sSet(K.AUDIT, next);
       return next;
     });
   }, []);
@@ -733,7 +737,7 @@ function AppInner() {
     };
     setLedger(prev => {
       const next = [entry, ...prev].slice(0, 500);
-      sSet(K.LEDGER, next, true);
+      sSet(K.LEDGER, next);
       return next;
     });
   }, []);
@@ -745,7 +749,8 @@ function AppInner() {
 
     const tick = async () => {
       if (cancelled) return;
-      const latestEnc = await sGet(K.ORDERS, [], true);
+      let latestEnc;
+      try { latestEnc = await sGet(K.ORDERS, []); } catch { return; } // offline: try again next tick
       const latest = latestEnc.map(decryptOrder);
       if (cancelled) return;
 
@@ -805,14 +810,14 @@ function AppInner() {
     );
     if (stale.length > 0) {
       (async () => {
-        const latestEnc = await sGet(K.ORDERS, [], true);
+        const latestEnc = await sGet(K.ORDERS, []);
         const latest = latestEnc.map(decryptOrder);
         const next = latest.map(o =>
           stale.find(s => s.id === o.id)
             ? { ...o, status: 'cancelled', autoCancelledAt: new Date().toISOString() }
             : o
         );
-        await sSet(K.ORDERS, next.map(encryptOrder), true);
+        await sSet(K.ORDERS, next);
         setOrders(next);
         for (const o of stale) {
           for (const item of o.items) {
@@ -839,70 +844,71 @@ function AppInner() {
   const availableStock = (pid) => {
     const p = products.find(x => x.id === pid);
     if (!p) return 0;
-    return Math.max(0, p.stock - (reservedByProduct[pid] || 0));
+    return Math.max(0, p.stock - ((adminUnlocked ? reservedByProduct : reserved)[pid] || 0));
   };
 
-  const tryUnlock = async (pin) => {
-    // Lockout check
-    if (admin.lockedUntil && admin.lockedUntil > Date.now()) {
-      const mins = Math.ceil((admin.lockedUntil - Date.now()) / 60000);
-      showAlert(`Terlalu banyak PIN salah. Cuba lagi dalam ${mins} minit.`);
-      return false;
-    }
-
-    if (hashPin(pin) !== admin.pinHash) {
-      const attempts = (admin.failedAttempts || 0) + 1;
-      const patch = { ...admin, failedAttempts: attempts };
-      if (attempts >= MAX_PIN_ATTEMPTS) {
-        patch.lockedUntil = Date.now() + PIN_LOCKOUT_MINUTES * 60000;
-        patch.failedAttempts = 0;
-        await saveAdmin(patch);
-        showAlert(`PIN salah ${MAX_PIN_ATTEMPTS}x. Dikunci ${PIN_LOCKOUT_MINUTES} minit.`);
-      } else {
-        await saveAdmin(patch);
-        showAlert(`PIN salah. Cuba ${MAX_PIN_ATTEMPTS - attempts} kali lagi sebelum dikunci.`);
+  const tryUnlock = async (email, password) => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return 'Email atau kata laluan salah.';
+    try {
+      if (!await rpc('is_shop_admin')) {
+        await supabase.auth.signOut();
+        return 'Akaun ini bukan admin kedai.';
       }
-      return false;
+      await loadAdmin();
+    } catch {
+      return 'Tidak dapat memuatkan data. Cuba lagi.';
     }
-
-    const sessionUntil = Date.now() + SESSION_HOURS * 3600 * 1000;
-    await saveAdmin({ ...admin, sessionUntil, failedAttempts: 0, lockedUntil: 0 });
     setAdminUnlocked(true);
+    await saveSeen();
+    await addAudit('LOGIN', 'Admin login');
     const perm = await requestNotifPerm();
     if (perm === 'granted') showToast('🔔 Notifikasi diaktifkan', 'success');
     else if (perm === 'denied') showToast('⚠️ Notifikasi blocked', 'error');
-    if (seenRef.current.size === 0) {
-      orders.forEach(o => seenRef.current.add(o.id));
-      await saveSeen();
-    }
-    await addAudit('LOGIN', 'Admin unlocked');
-    return true;
+    return null;
   };
 
   const logoutAdmin = async () => {
-    await saveAdmin({ ...admin, sessionUntil: 0 });
+    await supabase.auth.signOut();
+    // Drop customer data from memory, then show the public shop.
     setAdminUnlocked(false);
+    setOrders([]); setLedger([]); setAuditLog([]);
     setMode('buyer');
     stopTitleFlash();
-    await addAudit('LOGOUT', 'Admin logged out');
+    await loadPublic();
     showToast('Logged out', 'info');
   };
 
+  // Buyer: the database checks stock and calculates every price.
+  const placeBuyerOrder = async (items, customer, zoneId) => {
+    try {
+      const saved = await rpc('place_order', {
+        p_items: items.map(i => ({ id: i.id, qty: i.qty })), p_customer: customer, p_zone_id: zoneId || null,
+      });
+      if (!adminUnlocked) loadPublic().catch(() => {});
+      return saved;
+    } catch (e) {
+      showAlert(e?.code === 'P0001' ? e.message : 'Order tidak dapat dihantar. Semak internet dan cuba lagi.');
+      return null;
+    }
+  };
+
+  // Admin: manual / walk-in / repeat orders.
   const placeOrder = async (order) => {
     // Generate sequential order number
     const orderNum = await genOrderNum();
-    const finalOrder = { ...order, id: orderNum };
+    const finalOrder = { ...order, id: orderNum, track: crypto.randomUUID().replace(/-/g, '') };
 
-    const latestEnc = await sGet(K.ORDERS, [], true);
+    const latestEnc = await sGet(K.ORDERS, []);
     const latest = latestEnc.map(decryptOrder);
     const next = [finalOrder, ...latest];
-    await sSet(K.ORDERS, next.map(encryptOrder), true);
+    await sSet(K.ORDERS, next);
     setOrders(next);
     return finalOrder;
   };
 
   const updateOrder = async (id, patch) => {
-    const latestEnc = await sGet(K.ORDERS, [], true);
+    const latestEnc = await sGet(K.ORDERS, []);
     const latest = latestEnc.map(decryptOrder);
     const prev = latest.find(o => o.id === id);
     if (!prev) return;
@@ -936,16 +942,16 @@ function AppInner() {
       }
     }
 
-    await sSet(K.ORDERS, next.map(encryptOrder), true);
+    await sSet(K.ORDERS, next);
     setOrders(next);
     await addAudit('ORDER_UPDATE', `${id} → ${patch.status || 'edit'}`);
   };
 
   const deleteOrder = (id) => {
     showConfirm(`Padam order ${id}? Tindakan ini tidak boleh undo.`, async () => {
-      const latestEnc = await sGet(K.ORDERS, [], true);
+      const latestEnc = await sGet(K.ORDERS, []);
       const next = latestEnc.map(decryptOrder).filter(o => o.id !== id);
-      await sSet(K.ORDERS, next.map(encryptOrder), true);
+      await sSet(K.ORDERS, next);
       setOrders(next);
       await addAudit('ORDER_DELETE', id);
       showToast('Order dipadam', 'info');
@@ -1005,14 +1011,12 @@ function AppInner() {
     showToast(`Stok ${p.name} diadjust`, 'success');
   };
 
-  const changePin = async (newPin) => {
-    if (!newPin || newPin.length < 4) {
-      showAlert('PIN mesti sekurang-kurangnya 4 digit');
-      return;
-    }
-    await saveAdmin({ ...admin, pinHash: hashPin(newPin) });
-    await addAudit('PIN_CHANGE', 'Admin PIN changed');
-    showToast('PIN ditukar', 'success');
+  const changePassword = async (next) => {
+    const { error } = await supabase.auth.updateUser({ password: next });
+    if (error) { showAlert('Kata laluan tidak dapat ditukar: ' + error.message); return false; }
+    await addAudit('PASSWORD_CHANGE', 'Admin password changed');
+    showToast('Kata laluan ditukar', 'success');
+    return true;
   };
 
   /* --- Backup / Restore --- */
@@ -1020,14 +1024,14 @@ function AppInner() {
     const dump = {
       version: 'v4',
       exportedAt: new Date().toISOString(),
-      products: await sGet(K.PRODUCTS, [], true),
-      orders:   await sGet(K.ORDERS, [], true),
-      shop:     await sGet(K.SHOP, DEFAULT_SHOP, true),
-      prefs:    await sGet(K.PREFS, DEFAULT_PREFS, false),
-      audit:    await sGet(K.AUDIT, [], false),
-      ledger:   await sGet(K.LEDGER, [], true),
-      zones:    await sGet(K.ZONES, DEFAULT_ZONES, true),
-      seq:      await sGet(K.SEQ, { counter: 0 }, true),
+      products: await sGet(K.PRODUCTS, []),
+      orders:   await sGet(K.ORDERS, []),
+      shop:     await sGet(K.SHOP, DEFAULT_SHOP),
+      prefs:    lGet(K.PREFS, DEFAULT_PREFS),
+      audit:    await sGet(K.AUDIT, []),
+      ledger:   await sGet(K.LEDGER, []),
+      zones:    await sGet(K.ZONES, DEFAULT_ZONES),
+      seq:      await sGet(K.SEQ, { counter: 0 }),
     };
     downloadJSON(`tilapia-backup-${Date.now()}.json`, dump);
     await addAudit('BACKUP_EXPORT', 'Full JSON backup');
@@ -1042,14 +1046,14 @@ function AppInner() {
       showConfirm(
         `Replace semua data sekarang dengan backup bertarikh ${data.exportedAt ? fmtDateTime(data.exportedAt) : 'tidak diketahui'}? Data sedia ada akan hilang.`,
         async () => {
-          if (Array.isArray(data.products)) await sSet(K.PRODUCTS, data.products, true);
-          if (Array.isArray(data.orders))   await sSet(K.ORDERS, data.orders, true);
-          if (data.shop)   await sSet(K.SHOP, data.shop, true);
-          if (data.prefs)  await sSet(K.PREFS, data.prefs, false);
-          if (Array.isArray(data.audit))  await sSet(K.AUDIT, data.audit, false);
-          if (Array.isArray(data.ledger)) await sSet(K.LEDGER, data.ledger, true);
-          if (Array.isArray(data.zones))  await sSet(K.ZONES, data.zones, true);
-          if (data.seq)   await sSet(K.SEQ, data.seq, true);
+          if (Array.isArray(data.products)) await sSet(K.PRODUCTS, data.products);
+          if (Array.isArray(data.orders))   await sSet(K.ORDERS, data.orders);
+          if (data.shop)   await sSet(K.SHOP, data.shop);
+          if (data.prefs)  lSet(K.PREFS, data.prefs);
+          if (Array.isArray(data.audit))  await sSet(K.AUDIT, data.audit);
+          if (Array.isArray(data.ledger)) await sSet(K.LEDGER, data.ledger);
+          if (Array.isArray(data.zones))  await sSet(K.ZONES, data.zones);
+          if (data.seq)   await sSet(K.SEQ, data.seq);
           await addAudit('BACKUP_IMPORT', 'Restored from backup');
           showToast('Restore berjaya. Reload...', 'success');
           setTimeout(() => window.location.reload(), 1200);
@@ -1071,9 +1075,21 @@ function AppInner() {
     );
   }
 
-  // TRACKING MODE — public view, no PIN required
+  if (loadError) {
+    return (
+      <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6 text-center">
+        <div>
+          <div className="text-4xl mb-2">🐟</div>
+          <p className="mb-3">Kedai tidak dapat dimuatkan. Semak internet dan cuba lagi.</p>
+          <button onClick={() => window.location.reload()} className="bg-teal-600 px-4 py-2 rounded-lg text-sm font-semibold">Cuba lagi</button>
+        </div>
+      </div>
+    );
+  }
+
+  // TRACKING MODE — public view, no login required
   if (mode === 'tracking' || trackingOrderId) {
-    const order = orders.find(o => o.id === trackingOrderId);
+    const order = trackedOrder;
     return (
       <ErrorBoundary>
         <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 text-white" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
@@ -1140,12 +1156,12 @@ function AppInner() {
             shop={shop}
             zones={zones}
             availableStock={availableStock}
-            onPlaceOrder={placeOrder}
+            onPlaceOrder={placeBuyerOrder}
             showAlert={showAlert}
             showToast={showToast}
           />
         )}
-        {mode === 'admin' && !adminUnlocked && <PinGate admin={admin} onUnlock={tryUnlock} />}
+        {mode === 'admin' && !adminUnlocked && <LoginGate onUnlock={tryUnlock} />}
         {mode === 'admin' && adminUnlocked && (
           <AdminView
             products={products}
@@ -1168,7 +1184,7 @@ function AppInner() {
             onSaveShop={saveShop}
             onSavePrefs={savePrefs}
             onSaveZones={saveZones}
-            onChangePin={changePin}
+            onChangePassword={changePassword}
             onExportBackup={exportBackup}
             onImportBackup={importBackup}
             showAlert={showAlert}
@@ -1186,7 +1202,7 @@ function AppInner() {
 
 
 /* ============================================================
-   MODAL + TOAST + PIN GATE
+   MODAL + TOAST + LOGIN GATE
    ============================================================ */
 
 function Modal({ modal, onClose }) {
@@ -1231,84 +1247,50 @@ function Toast({ toast }) {
   );
 }
 
-function PinGate({ admin, onUnlock }) {
-  const [pin, setPin] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const locked = admin?.lockedUntil && admin.lockedUntil > Date.now();
-  const [remaining, setRemaining] = useState(0);
+function LoginGate({ onUnlock }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!locked) return;
-    const iv = setInterval(() => {
-      const left = Math.max(0, admin.lockedUntil - Date.now());
-      setRemaining(left);
-      if (left === 0) clearInterval(iv);
-    }, 1000);
-    return () => clearInterval(iv);
-  }, [locked, admin?.lockedUntil]);
-
-  const submit = async () => {
-    if (submitting || locked) return;
-    setSubmitting(true);
-    await onUnlock(pin);
-    setPin('');
-    setSubmitting(false);
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    const err = await onUnlock(email.trim(), password);
+    if (err) { setError(err); setPassword(''); setBusy(false); }
   };
-
-  const mins = Math.floor(remaining / 60000);
-  const secs = Math.floor((remaining % 60000) / 1000);
 
   return (
     <div className="p-6 max-w-sm mx-auto mt-12">
-      <div className="bg-slate-800 rounded-2xl p-6 border border-teal-900/50 text-center">
+      <form onSubmit={submit} className="bg-slate-800 rounded-2xl p-6 border border-teal-900/50 text-center">
         <Lock className="mx-auto text-teal-400 mb-3" size={40} />
-        <h2 className="font-bold text-lg mb-1">Admin Login</h2>
-        <p className="text-slate-400 text-xs mb-4">Masukkan PIN untuk akses panel admin</p>
-
-        {locked ? (
-          <div className="bg-red-900/30 border border-red-500/40 rounded-lg p-4 mb-3">
-            <AlertTriangle className="mx-auto text-red-300 mb-2" size={28} />
-            <p className="text-red-300 font-bold text-sm">🔒 Dikunci</p>
-            <p className="text-red-200 text-xs mt-1">Tunggu {mins}:{String(secs).padStart(2, '0')}</p>
-          </div>
-        ) : (
-          <input
-            type="password"
-            inputMode="numeric"
-            value={pin}
-            onChange={e => setPin(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && submit()}
-            placeholder="••••"
-            maxLength={10}
-            aria-label="Admin PIN"
-            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-center text-xl tracking-widest mb-3 focus:border-teal-500 outline-none"
-          />
-        )}
-        <button
-          onClick={submit}
-          disabled={submitting || !pin || locked}
-          className="w-full bg-teal-600 hover:bg-teal-500 disabled:bg-slate-700 py-3 rounded-lg font-semibold"
-        >
-          {submitting ? 'Memproses...' : locked ? 'Dikunci' : 'Buka'}
+        <h2 className="font-bold text-lg mb-4">Admin Login</h2>
+        <input type="email" required autoComplete="username" value={email} onChange={e => setEmail(e.target.value)}
+          placeholder="Email" aria-label="Email admin"
+          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 mb-3 focus:border-teal-500 outline-none" />
+        <input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)}
+          placeholder="Kata laluan" aria-label="Kata laluan"
+          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 mb-3 focus:border-teal-500 outline-none" />
+        {error && <p role="alert" className="text-red-300 text-xs mb-3">{error}</p>}
+        <button type="submit" disabled={busy}
+          className="w-full bg-teal-600 hover:bg-teal-500 disabled:bg-slate-700 py-3 rounded-lg font-semibold">
+          {busy ? 'Memproses...' : 'Masuk'}
         </button>
-        <p className="text-[10px] text-slate-500 mt-3">Default PIN: 1234 — tukar di Settings selepas login</p>
-        {admin.failedAttempts > 0 && !locked && (
-          <p className="text-[10px] text-amber-300 mt-1">{admin.failedAttempts}/{MAX_PIN_ATTEMPTS} percubaan salah</p>
-        )}
-      </div>
+      </form>
     </div>
   );
 }
 
 /* ============================================================
-   TRACK ORDER VIEW — public, no PIN (backlog #2)
+   TRACK ORDER VIEW — public, no login (backlog #2)
    ============================================================ */
 
 function TrackOrderView({ order, trackingId, shop, onBackToShop }) {
   const [copied, setCopied] = useState(false);
 
   const copyUrl = async () => {
-    const ok = await copyToClipboard(buildTrackUrl(trackingId));
+    const ok = await copyToClipboard(window.location.href);
     if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
@@ -1378,10 +1360,10 @@ function TrackOrderView({ order, trackingId, shop, onBackToShop }) {
             <span className="opacity-70">Tarikh:</span>
             <span>{fmtDateTime(order.createdAt)}</span>
           </div>
-          <div className="flex justify-between">
+          {order.customer.name && <div className="flex justify-between">
             <span className="opacity-70">Nama:</span>
             <span>{order.customer.name}</span>
-          </div>
+          </div>}
           <div className="flex justify-between">
             <span className="opacity-70">Kaedah:</span>
             <span>{order.customer.delivery === 'pickup' ? '🏪 Self Pickup' : '🛵 Delivery'}</span>
@@ -1468,14 +1450,11 @@ function BuyerView({ products, shop, zones, availableStock, onPlaceOrder, showAl
   const [cat, setCat] = useState('all');
 
   useEffect(() => {
-    (async () => {
-      const c = await sGet(K.CART, {}, false);
-      setCart(c);
-      setCartLoaded(true);
-    })();
+    setCart(lGet(K.CART, {}));
+    setCartLoaded(true);
   }, []);
   useEffect(() => {
-    if (cartLoaded) sSet(K.CART, cart, false);
+    if (cartLoaded) lSet(K.CART, cart);
   }, [cart, cartLoaded]);
 
   const activeProducts = products.filter(p => p.active);
@@ -1509,7 +1488,7 @@ function BuyerView({ products, shop, zones, availableStock, onPlaceOrder, showAl
   const totalQty = cartItems.reduce((s, i) => s + i.qty, 0);
 
   if (orderPlaced) {
-    return <OrderSuccessScreen order={orderPlaced} shop={shop} onBackToShop={() => { setOrderPlaced(null); setCart({}); sSet(K.CART, {}, false); }} />;
+    return <OrderSuccessScreen order={orderPlaced} shop={shop} onBackToShop={() => { setOrderPlaced(null); setCart({}); lSet(K.CART, {}); }} />;
   }
 
   if (showCheckout) {
@@ -1521,25 +1500,13 @@ function BuyerView({ products, shop, zones, availableStock, onPlaceOrder, showAl
         zones={zones}
         onBack={() => setShowCheckout(false)}
         showAlert={showAlert}
-        onSubmit={async (customer, deliveryFee) => {
+        onSubmit={async (customer, deliveryFee, zoneId) => {
           const total = subtotal + deliveryFee;
           if (total < shop.minOrder) {
             showAlert(`Jumlah minimum order: ${fmtRM(shop.minOrder)}`);
             return false;
           }
-          const orderDraft = {
-            createdAt: new Date().toISOString(),
-            items: cartItems.map(i => ({
-              id: i.id, name: i.name, price: i.price,
-              qty: i.qty, unit: i.unit, subtotal: i.subtotal,
-            })),
-            subtotal,
-            deliveryFee,
-            total,
-            customer,
-            status: 'new',
-          };
-          const saved = await onPlaceOrder(orderDraft);
+          const saved = await onPlaceOrder(cartItems, customer, zoneId);
           if (saved) {
             setOrderPlaced(saved);
             setShowCheckout(false);
@@ -1721,7 +1688,7 @@ function Checkout({ cartItems, subtotal, shop, zones, onBack, onSubmit, showAler
       delivery,
       zone: delivery === 'delivery' ? selectedZone?.name || '' : '',
       pdpa: true,
-    }, deliveryFee);
+    }, deliveryFee, zoneId);
     if (!ok) setSubmitting(false);
   };
 
@@ -1855,7 +1822,7 @@ function OrderSuccessScreen({ order, shop, onBackToShop }) {
   const [trackCopied, setTrackCopied] = useState(false);
   const waText = buildOrderWAMessage(order, shop);
   const waUrl = waUrlToShop(shop.phone, waText);
-  const trackUrl = buildTrackUrl(order.id);
+  const trackUrl = buildTrackUrl(order);
   const receiptText = buildReceiptText(order, shop);
 
   const doCopyReceipt = async () => {
@@ -2356,7 +2323,7 @@ function OrderCard({ order, shop, onUpdate, onDelete, onEdit, onEditCustomer, on
   };
 
   const doCopyTrackUrl = async () => {
-    await copyToClipboard(buildTrackUrl(order.id));
+    await copyToClipboard(buildTrackUrl(order));
   };
 
   return (
@@ -3695,9 +3662,9 @@ function AuditTab({ auditLog }) {
    SETTINGS TAB (with delivery zones, autoCancel, halal, PDPA)
    ============================================================ */
 
-function SettingsTab({ shop, prefs, zones, onSaveShop, onSavePrefs, onSaveZones, onChangePin, onExportBackup, onImportBackup, showToast, showConfirm }) {
+function SettingsTab({ shop, prefs, zones, onSaveShop, onSavePrefs, onSaveZones, onChangePassword, onExportBackup, onImportBackup, showToast, showConfirm }) {
   const [s, setS] = useState(shop);
-  const [newPin, setNewPin] = useState('');
+  const [newPw, setNewPw] = useState('');
   const [savedShop, setSavedShop] = useState(false);
   const [zonesList, setZonesList] = useState(zones);
   const fileInputRef = useRef(null);
@@ -3944,49 +3911,42 @@ function SettingsTab({ shop, prefs, zones, onSaveShop, onSavePrefs, onSaveZones,
         </div>
       </div>
 
-      {/* Change PIN */}
+      {/* Change password */}
       <div>
-        <h3 className="font-bold text-teal-300 mb-3 text-sm flex items-center gap-2"><Lock size={14} /> Tukar Admin PIN</h3>
+        <h3 className="font-bold text-teal-300 mb-3 text-sm flex items-center gap-2"><Lock size={14} /> Tukar Kata Laluan Admin</h3>
         <div className="bg-slate-800 rounded-xl p-4 border border-slate-700 space-y-2">
           <input
             type="password"
-            inputMode="numeric"
-            value={newPin}
-            onChange={e => setNewPin(e.target.value)}
-            placeholder="PIN baru (min 4 digit)"
-            maxLength={10}
+            autoComplete="new-password"
+            value={newPw}
+            onChange={e => setNewPw(e.target.value)}
+            placeholder={`Kata laluan baru (min ${MIN_PASSWORD} aksara)`}
+            aria-label="Kata laluan baru"
             className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm"
           />
           <button
-            onClick={() => {
-              if (!newPin) return;
-              showConfirm('Tukar PIN admin?', async () => {
-                await onChangePin(newPin);
-                setNewPin('');
-              });
-            }}
-            disabled={!newPin || newPin.length < 4}
+            onClick={() => showConfirm('Tukar kata laluan admin?', async () => { if (await onChangePassword(newPw)) setNewPw(''); })}
+            disabled={newPw.length < MIN_PASSWORD}
             className="w-full bg-teal-600 hover:bg-teal-500 disabled:bg-slate-700 py-2 rounded-lg text-sm font-semibold"
           >
-            Tukar PIN
+            Tukar Kata Laluan
           </button>
-          <p className="text-[10px] text-slate-500">PIN disimpan sebagai hash dalam personal storage device ini sahaja. Setelah 5x salah, dikunci 15 minit.</p>
         </div>
       </div>
 
       {/* Info */}
       <div className="bg-slate-800/50 rounded-xl p-4 border border-slate-700 text-xs text-slate-400 space-y-2">
         <p className="font-semibold text-slate-300">ℹ️ Nota Teknikal v4:</p>
-        <p>• <b>Buyer status tracking</b>: pelanggan boleh semak order via URL <code className="text-teal-300">?track=ORD-0001</code>.</p>
+        <p>• <b>Buyer status tracking</b>: pelanggan boleh semak order via pautan peribadi yang diberi selepas order.</p>
         <p>• <b>Order ID</b>: format ORD-XXXX bernombor berurutan (senang bagi pada phone).</p>
         <p>• <b>Stock Ledger</b>: auto-rekod setiap pergerakan stok (restock/sale/adjust/release).</p>
         <p>• <b>Margin tracking</b>: isi field "Cost" pada produk untuk dapat profit analytics.</p>
         <p>• <b>Auto-cancel TTL</b>: order 'new' yang lebih {s.autoCancelHours || 24}j auto-batal, stok direlease.</p>
         <p>• <b>WA templates</b>: 5 mesej pre-written untuk blast ke pelanggan (confirm, siap, delivered, dsb).</p>
         <p>• <b>PDPA consent</b>: pelanggan mesti setuju sebelum order (Akta PDPA 2010).</p>
-        <p>• <b>PIN security</b>: 5x salah → kunci 15 minit.</p>
+        <p>• <b>Login admin</b>: email + kata laluan (Supabase Auth). Data pelanggan disekat di pangkalan data.</p>
         <p>• <b>Shared storage</b>: products/orders/ledger/zones dikongsi semua device via Claude.</p>
-        <p>• <b>Session</b>: admin unlock 24 jam per device.</p>
+        <p>• <b>Session</b>: kekal pada peranti ini sahaja sehingga anda logout.</p>
       </div>
     </div>
   );
