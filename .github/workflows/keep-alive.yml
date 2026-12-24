@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Ping Supabase
         run: |
-          curl -s \
+          curl -sS --fail-with-body --retry 3 -o /dev/null -X POST \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            "https://uqtmkwvhfthzdksylwlu.supabase.co/rest/v1/tilapia_kv?select=key&limit=1"
+            "https://uqtmkwvhfthzdksylwlu.supabase.co/rest/v1/rpc/get_storefront"
